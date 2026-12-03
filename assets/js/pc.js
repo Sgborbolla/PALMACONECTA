@@ -262,10 +262,13 @@
               (!tel && !wa && !canMsg && current ? '<span class="pc-muted">' + esc(t('Usa los mensajes internos para contactar.', 'Use internal messages to contact.')) + '</span>' : '') +
             '</div>' +
             '<p class="pc-note">' + esc(t('Sin carrito, sin pagos en línea ni comisiones. Contacto directo.', 'No cart, no online payments, no commissions. Direct contact.')) + '</p>' +
+            (current ? '<button type="button" class="btn btn-secondary pc-small pc-report-btn" id="report-pub-btn">' + esc(t('Reportar', 'Report')) + '</button>' : '') +
           '</div>' +
         '</div>' +
       '</div>';
     initContactSeller();
+    var rb=qs('#report-pub-btn');
+    if(rb) rb.addEventListener('click', function(){ openReportModal('publication', pub.id); });
   }
 
   // ---- Business detail ----
@@ -318,10 +321,11 @@
         e.preventDefault();
         var username = (qs('#login-username') || qs('#login-email') || {}).value || '';
         var pass = qs('#login-password').value;
-        var res = STORE.loginUser(username, pass);
-        var msg = qs('#login-msg');
-        if (!res.ok) { if (msg) { msg.textContent = t('Usuario o contraseña inválidos.', 'Invalid username or password.'); msg.className = 'pc-form-msg is-error'; } return; }
-        window.location.href = safeNext;
+        Promise.resolve(STORE.loginUser(username, pass)).then(function(res){
+          var msg = qs('#login-msg');
+          if (!res.ok) { if (msg) { msg.textContent = t('Usuario o contraseña inválidos.', 'Invalid username or password.'); msg.className = 'pc-form-msg is-error'; } return; }
+          window.location.href = safeNext;
+        });
       });
     }
 
@@ -334,19 +338,20 @@
         var msg = qs('#reg-msg');
         if (!username || username.length < 3) { if (msg) { msg.textContent = t('El nombre de usuario o empresa debe tener al menos 3 caracteres.', 'Username or company name must be at least 3 characters.'); msg.className = 'pc-form-msg is-error'; } return; }
         if (pass.length < 6) { if (msg) { msg.textContent = t('La contraseña debe tener al menos 6 caracteres.', 'Password must be at least 6 characters.'); msg.className = 'pc-form-msg is-error'; } return; }
-        var res = STORE.registerUser({ username: username, name: username, password: pass });
-        if (!res.ok) {
-          var errMap = {
-            username_exists: t('Ese nombre de usuario ya existe.', 'That username already exists.'),
-            invalid_username: t('Nombre de usuario inválido.', 'Invalid username.'),
-            weak_password: t('La contraseña debe tener al menos 6 caracteres.', 'Password must be at least 6 characters.'),
-            missing_fields: t('Completa todos los campos.', 'Complete all fields.')
-          };
-          var err = errMap[res.error] || errMap.missing_fields;
-          if (msg) { msg.textContent = err; msg.className = 'pc-form-msg is-error'; }
-          return;
-        }
-        window.location.href = safeNext;
+        Promise.resolve(STORE.registerUser({ username: username, name: username, password: pass })).then(function(res){
+          if (!res.ok) {
+            var errMap = {
+              username_exists: t('Ese nombre de usuario ya existe.', 'That username already exists.'),
+              invalid_username: t('Nombre de usuario inválido.', 'Invalid username.'),
+              weak_password: t('La contraseña debe tener al menos 6 caracteres.', 'Password must be at least 6 characters.'),
+              missing_fields: t('Completa todos los campos.', 'Complete all fields.')
+            };
+            var err = errMap[res.error] || errMap.missing_fields;
+            if (msg) { msg.textContent = err; msg.className = 'pc-form-msg is-error'; }
+            return;
+          }
+          window.location.href = safeNext;
+        });
       });
     }
   }
@@ -377,6 +382,8 @@
           statCard(t('Activas','Active'), myPubs.filter(function(p){return p.status==="active";}).length) +
           statCard(t('Mensajes sin leer','Unread messages'), unread) +
         '</div>' +
+        (user.role==='admin' ? '<div class="pc-panel"><h2>'+esc(t('Administración','Administration'))+'</h2><p class="pc-muted">'+esc(t('Tienes acceso de administrador.','You have admin access.'))+'</p><a class="btn btn-primary contact-button" href="/PalmaConecta/admin/dashboard/index.html">'+esc(t('Abrir panel admin','Open admin panel'))+'</a></div>' : '') +
+        '<section class="pc-panel"><h2>'+esc(t('Cambiar contraseña','Change password'))+'</h2><form id="pw-form" class="pc-form pc-form-grid"><label class="pc-field"><span>'+esc(t('Contraseña actual','Current password'))+'</span><input id="pw-current" type="password" autocomplete="current-password" required></label><label class="pc-field"><span>'+esc(t('Nueva contraseña','New password'))+'</span><input id="pw-new" type="password" autocomplete="new-password" minlength="6" required></label><div class="pc-form-actions"><button type="submit" class="btn btn-primary">'+esc(t('Actualizar contraseña','Update password'))+'</button></div><p class="pc-form-msg" id="pw-msg" aria-live="polite"></p></form></section>' +
         '<div class="pc-panel pc-creator-contact-panel"><p class="pc-creator-title">Contactar al creador</p><p class="pc-creator-phone">+53 58147030</p><div class="pc-contact-actions"><a class="btn btn-secondary pc-small pc-btn-wa" href="https://wa.me/5358147030" target="_blank" rel="noopener"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.52 3.48A11.94 11.94 0 0012.03 0C5.4 0 .02 5.37.02 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.95 11.95 0 0012.03 24C18.65 24 24 18.63 24 12c0-3.2-1.24-6.21-3.48-8.52zM12.03 21.8a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.66.96.98-3.57-.23-.37A9.77 9.77 0 012.24 12c0-5.4 4.39-9.78 9.79-9.78 2.61 0 5.06 1.02 6.9 2.86a9.7 9.7 0 012.86 6.92c0 5.4-4.39 9.8-9.76 9.8zm5.36-7.34c-.29-.15-1.73-.86-2-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.45-1.72-1.62-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.73-.71 1.98-1.39.24-.68.24-1.27.17-1.39-.07-.12-.27-.2-.56-.35z"/></svg><span>WhatsApp</span></a><a class="btn btn-secondary pc-small pc-btn-call" href="tel:+5358147030"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 10.7a19.79 19.79 0 01-3.07-8.67A2 2 0 012.86 0h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.91 7.96a16 16 0 006.13 6.13l1.21-1.22a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0122 16.92z"/></svg><span>Llamar</span></a><a class="btn btn-secondary pc-small pc-btn-sms" href="sms:+5358147030"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>SMS</span></a></div></div>' +
         '<section class="pc-panel" id="nueva-publicacion">' +
           '<h2>' + esc(t('Crear / editar publicación', 'Create / edit listing')) + '</h2>' +
@@ -393,8 +400,18 @@
       '</div>';
 
     qs('#logout-btn').addEventListener('click', function () {
-      STORE.logoutUser();
-      window.location.replace('/PalmaConecta/account/login/index.html');
+      Promise.resolve(STORE.logoutUser()).then(function(){ window.location.replace('/PalmaConecta/account/login/index.html'); });
+    });
+    var pwForm=qs('#pw-form');
+    if(pwForm) pwForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var cur=qs('#pw-current').value, npw=qs('#pw-new').value, msg=qs('#pw-msg');
+      Promise.resolve(STORE.changePassword(cur,npw)).then(function(res){
+        if(!res.ok){ var map={invalid_credentials:t('Contraseña actual incorrecta.','Current password incorrect.'),weak_password:t('La nueva contraseña debe tener al menos 6 caracteres.','New password must be at least 6 characters.'),missing_fields:t('Completa los campos.','Complete all fields.'),auth_required:t('Inicia sesión.','Log in.')};
+          msg.textContent=map[res.error]||t('No se pudo cambiar.','Could not change.'); msg.className='pc-form-msg is-error'; return;
+        }
+        msg.textContent=t('Contraseña actualizada.','Password updated.'); msg.className='pc-form-msg is-ok'; pwForm.reset();
+      });
     });
 
     bindPublicationForm(user, myBiz[0]);
@@ -445,6 +462,7 @@
         '<label class="pc-field"><span>' + esc(t('Estado', 'Status')) + '</span><select id="pub-status">' +
           ['active','paused','sold'].map(function (s) { return '<option value="' + s + '"' + (status===s?' selected':'') + '>' + esc(statusLabel(s)) + '</option>'; }).join('') +
         '</select></label>' +
+        '<label class="pc-field pc-field-full"><span>' + esc(t('Fotos (opcional)', 'Photos (optional)')) + '</span><input id="pub-images" type="file" accept="image/*" multiple><div id="pub-images-preview" class="pc-image-preview"></div></label>' +
       '</div>' +
       '<fieldset class="pc-fieldset"><legend>' + esc(t('Categorías (mín. 1, máx. 3)', 'Categories (min 1, max 3)')) + ' *</legend><div class="pc-check-grid" id="pub-cats">' + categoryOptions(p.categoryIds || []) + '</div></fieldset>' +
       '<fieldset class="pc-fieldset"><legend>' + esc(t('Subcategorías (1 o varias)', 'Subcategories (1 or more)')) + ' *</legend><div class="pc-check-grid" id="pub-subs"></div></fieldset>' +
@@ -511,6 +529,8 @@
     var catBox = qs('#pub-cats');
     var subBox = qs('#pub-subs');
     bindCategorySubcategory(catBox, subBox, []);
+    var imgInput=qs('#pub-images'); var prev=qs('#pub-images-preview');
+    if(imgInput && prev){ imgInput.addEventListener('change', function(){ prev.innerHTML=''; Array.prototype.slice.call(imgInput.files||[]).slice(0,5).forEach(function(f){ var r=new FileReader(); r.onload=function(e){ var im=document.createElement('img'); im.src=e.target.result; prev.appendChild(im); }; r.readAsDataURL(f); }); }); }
 
     qs('#pub-reset').addEventListener('click', function () {
       form.reset(); qs('#pub-id').value = ''; qs('#pub-msg').textContent = ''; qs('#pub-msg').className = 'pc-form-msg';
@@ -529,6 +549,12 @@
       var id = qs('#pub-id').value || STORE.uid('pub');
       var existing = STORE.getPublicationById(id);
       var priceVal = qs('#pub-price').value;
+      var files = (qs('#pub-images') && qs('#pub-images').files) ? Array.prototype.slice.call(qs('#pub-images').files) : [];
+      var uploadPromise = Promise.resolve(existing && existing.images ? existing.images.slice() : []);
+      if (files.length && STORE.uploadImage) {
+        uploadPromise = Promise.all(files.slice(0,5).map(function(f){ return STORE.uploadImage(f).then(function(r){ return r && r.ok ? r.url : null; }); })).then(function(urls){ var base = existing && existing.images ? existing.images.slice() : []; urls.forEach(function(u){ if(u) base.push(u); }); return base.slice(0,8); });
+      }
+      uploadPromise.then(function(images){
       var pub = {
         id: id,
         businessId: (STORE.getBusinesses().find(function (b) { return b.ownerUserId === user.id; }) || {}).id || (existing ? existing.businessId : null),
@@ -539,20 +565,22 @@
         categoryIds: cats,
         subcategoryIds: subs,
         locationId: qs('#pub-location').value,
-        images: existing && existing.images ? existing.images : [],
+        images: images,
         status: qs('#pub-status').value,
         type: qs('#pub-type').value,
         contact: { phone: qs('#pub-phone').value.trim(), whatsapp: qs('#pub-wa').value.trim() },
         createdAt: existing ? existing.createdAt : new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
-      STORE.upsertPublication(pub);
-      msg.textContent = t('Publicación guardada.', 'Listing saved.');
-      msg.className = 'pc-form-msg is-ok';
-      if (opts.redirectAfterSave) { window.location.href = opts.redirectAfterSave; return; }
-      form.reset(); qs('#pub-id').value = ''; bindCategorySubcategory(catBox, subBox, []);
-      renderMyPublications(user);
-      initAuthUI();
+      return Promise.resolve(STORE.upsertPublication(pub));
+      }).then(function(){
+        msg.textContent = t('Publicación guardada.', 'Listing saved.');
+        msg.className = 'pc-form-msg is-ok';
+        if (opts.redirectAfterSave) { window.location.href = opts.redirectAfterSave; return; }
+        form.reset(); qs('#pub-id').value = ''; bindCategorySubcategory(catBox, subBox, []);
+        renderMyPublications(user);
+        initAuthUI();
+      }).catch(function(){ msg.textContent=t('Error al guardar.','Error saving.'); msg.className='pc-form-msg is-error'; });
     });
   }
 
@@ -595,11 +623,11 @@
         window.location.hash = '#nueva-publicacion';
         return;
       }
-      if (act === 'pause') STORE.setPublicationStatus(id, user.id, STORE.getPublicationById(id).status === 'paused' ? 'active' : 'paused');
-      if (act === 'sold') STORE.setPublicationStatus(id, user.id, 'sold');
-      if (act === 'delete') { if (confirm(t('¿Eliminar esta publicación?', 'Delete this listing?'))) STORE.deletePublication(id, user.id); }
-      renderMyPublications(user);
-      initAuthUI();
+      var p = Promise.resolve();
+      if (act === 'pause') p = STORE.setPublicationStatus(id, user.id, STORE.getPublicationById(id).status === 'paused' ? 'active' : 'paused');
+      if (act === 'sold') p = STORE.setPublicationStatus(id, user.id, 'sold');
+      if (act === 'delete') { if (confirm(t('¿Eliminar esta publicación?', 'Delete this listing?'))) p = STORE.deletePublication(id, user.id); else return; }
+      Promise.resolve(p).then(function(){ renderMyPublications(user); initAuthUI(); });
     };
   }
 
@@ -627,9 +655,7 @@
         entityType: qs('#biz-entity').value,
         verified: prev.verified || false
       };
-      STORE.upsertBusiness(biz);
-      msg.textContent = t('Negocio guardado.', 'Business saved.');
-      msg.className = 'pc-form-msg is-ok';
+      Promise.resolve(STORE.upsertBusiness(biz)).then(function(){ msg.textContent = t('Negocio guardado.', 'Business saved.'); msg.className = 'pc-form-msg is-ok'; }).catch(function(){ msg.textContent=t('Error al guardar.','Error saving.'); msg.className='pc-form-msg is-error'; });
     });
   }
 
@@ -654,6 +680,18 @@
     var catId = getParam('cat'); var sub = getParam('sub'); var q = getParam('q'); var loc = getParam('loc');
     var biz = STORE.listBusinesses({ categoryId: catId || undefined, subcategoryId: sub || undefined, q: q || undefined, locationId: loc || undefined });
     renderGrid(host, biz, businessCard, emptyState(t('Aún no hay negocios publicados', 'No businesses published yet'), t('Cuando los negocios reales creen su perfil, aparecerán aquí.', 'When real businesses create their profile, they will appear here.'), '/PalmaConecta/account/register/index.html', t('Publicar mi negocio', 'Post my business')));
+  }
+
+  function initAdminReports(){
+    var host=qs('#admin-reports'); if(!host) return;
+    var user=STORE.currentUser();
+    if(!user || user.role!=='admin'){ host.innerHTML='<p class="pc-muted">'+esc(t('Acceso solo para administradores.','Admin access only.'))+'</p>'; return; }
+    fetch('/api/admin/reports',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(data){
+      var items=(data&&data.items)||[];
+      host.innerHTML='<h2>'+esc(t('Reportes','Reports'))+'</h2>'+(items.length?'<div class="pc-my-list">'+items.map(function(r){
+        return '<article class="pc-my-item"><div class="pc-my-main"><strong>'+esc(r.target_type+': '+r.target_id)+'</strong><span class="pc-badge pc-badge-muted">'+esc(r.status)+'</span></div><p>'+esc(r.reason)+'</p><p class="pc-muted">'+esc(r.details||'')+'</p></article>';
+      }).join('')+'</div>':'<p class="pc-muted">'+esc(t('No hay reportes.','No reports.'))+'</p>');
+    }).catch(function(){ host.innerHTML='<p class="pc-muted">'+esc(t('No se pudieron cargar reportes.','Could not load reports.'))+'</p>'; });
   }
 
   // ---- Header auth awareness ----
@@ -688,7 +726,7 @@
     var convos = STORE.listConversationsForUser(user.id);
     var activeId = getParam('c') || (convos[0] ? convos[0].id : '');
     var active = convos.find(function(c){ return c.id===activeId; }) || null;
-    if (active) STORE.markConversationRead(active.id, user.id);
+    if (active) { Promise.resolve(STORE.markConversationRead(active.id, user.id)).then(function(){ initAuthUI(); }); }
     convos = STORE.listConversationsForUser(user.id);
 
     function userName(uid){ var u = STORE.getUsers().find(function(x){return x.id===uid;}); return u ? u.name : 'Usuario'; }
@@ -732,16 +770,35 @@
         var body = (input.value||'').trim();
         if(!body) return;
         var otherId = (active.participantIds||[]).find(function(id){return id!==user.id;});
-        STORE.sendMessage({ fromUserId:user.id, toUserId:otherId, publicationId:active.publicationId, businessId:active.businessId, body:body });
-        input.value='';
-        initMessages();
-        var tb = qs('#pc-thread-body'); if(tb) tb.scrollTop = tb.scrollHeight;
+        Promise.resolve(STORE.sendMessage({ fromUserId:user.id, toUserId:otherId, publicationId:active.publicationId, businessId:active.businessId, body:body })).then(function(){
+          input.value='';
+          initMessages();
+          var tb = qs('#pc-thread-body'); if(tb) tb.scrollTop = tb.scrollHeight;
+        });
       });
       var tb = qs('#pc-thread-body'); if(tb) tb.scrollTop = tb.scrollHeight;
     }
   }
 
-  function initContactSeller() {
+  function openReportModal(targetType, targetId){
+  var u=STORE.currentUser(); if(!u){ location.href='/PalmaConecta/account/login/index.html?next='+encodeURIComponent(location.pathname+location.search); return; }
+  var old=qs('#pc-report-modal'); if(old) old.remove();
+  var m=document.createElement('div'); m.id='pc-report-modal'; m.className='pc-modal';
+  m.innerHTML='<div class="pc-modal-card"><h3>'+esc(t('Reportar contenido','Report content'))+'</h3><p class="pc-muted">'+esc(t('Describe el problema. Lo revisará un administrador.','Describe the issue. An admin will review it.'))+'</p><label class="pc-field"><span>'+esc(t('Motivo','Reason'))+'</span><input id="report-reason" maxlength="200"></label><label class="pc-field"><span>'+esc(t('Detalles','Details'))+'</span><textarea id="report-details" rows="4" maxlength="2000"></textarea></label><div class="pc-form-actions"><button type="button" class="btn btn-primary" id="report-send">'+esc(t('Enviar reporte','Send report'))+'</button><button type="button" class="btn btn-secondary" id="report-cancel">'+esc(t('Cancelar','Cancel'))+'</button></div><p class="pc-form-msg" id="report-msg"></p></div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){ if(e.target===m) m.remove(); });
+  qs('#report-cancel').onclick=function(){ m.remove(); };
+  qs('#report-send').onclick=function(){
+    var reason=qs('#report-reason').value.trim(); var details=qs('#report-details').value.trim(); var msg=qs('#report-msg');
+    if(!reason){ msg.textContent=t('Indica un motivo.','Provide a reason.'); msg.className='pc-form-msg is-error'; return; }
+    Promise.resolve(STORE.createReport({targetType:targetType,targetId:targetId,reason:reason,details:details})).then(function(r){
+      if(!r||r.ok===false){ msg.textContent=t('No se pudo enviar.','Could not send.'); msg.className='pc-form-msg is-error'; return; }
+      msg.textContent=t('Reporte enviado.','Report sent.'); msg.className='pc-form-msg is-ok'; setTimeout(function(){ m.remove(); }, 800);
+    });
+  };
+}
+
+function initContactSeller() {
     qsa('[data-contact-seller]').forEach(function(btn){
       if (btn._pcBound) return; btn._pcBound = true;
       btn.addEventListener('click', function(){
@@ -755,8 +812,7 @@
         if (body === null) return;
         body = String(body).trim();
         if (!body) return;
-        STORE.sendMessage({ fromUserId:user.id, toUserId:ownerId, publicationId:pubId, businessId:bizId, body:body });
-        window.location.href = '/PalmaConecta/pages/messages.html';
+        Promise.resolve(STORE.sendMessage({ fromUserId:user.id, toUserId:ownerId, publicationId:pubId, businessId:bizId, body:body })).then(function(){ window.location.href = '/PalmaConecta/pages/messages.html'; });
       });
     });
   }
@@ -770,7 +826,8 @@
     bindPublicationForm(user, STORE.getBusinesses().find(function(b){return b.ownerUserId===user.id;}), {redirectAfterSave:'/PalmaConecta/account/profile/index.html'});
   }
 
-  function init() {
+  async function init() {
+    if (STORE.init) try { await STORE.init(); } catch(e) {}
     initAuthUI();
     initPrivatePageGuard();
     initHomeMarketplace();
@@ -783,10 +840,11 @@
     initPublish();
     initListingsPage();
     initBusinessesPage();
+    initAdminReports();
     initContactSeller();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ init(); });
   else init();
   document.addEventListener('pc:langchange', function(){
     initHomeMarketplace();

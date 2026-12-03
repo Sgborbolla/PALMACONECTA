@@ -97,16 +97,19 @@
   </footer>
 </div>
 <script src="/PalmaConecta/assets/js/data.js"></script>
-<script src="/PalmaConecta/assets/js/store.js"></script>
+<script src="/PalmaConecta/assets/js/api.js"></script>
+  <script src="/PalmaConecta/assets/js/store.js"></script>
 <script src="/PalmaConecta/assets/js/app.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function(){
+  document.addEventListener('DOMContentLoaded', async function(){
+    if (window.PC_STORE && PC_STORE.init) try { await PC_STORE.init(); } catch(e){}
     var u = window.PC_STORE && PC_STORE.currentUser();
-    if(!u){ window.location.replace('/PalmaConecta/account/login/index.html'); return; }
+    if(!u){ window.location.replace('/PalmaConecta/account/login/index.html?next='+encodeURIComponent(location.pathname)); return; }
+    if(u.role !== 'admin'){ document.querySelector('main .container').innerHTML='<div class="pc-panel"><h1>Acceso denegado</h1><p class="pc-muted">Esta sección es solo para administradores.</p><a class="btn btn-primary" href="/PalmaConecta/account/profile/index.html">Ir a mi cuenta</a></div>'; return; }
     var pubs = PC_STORE.getPublications().filter(function(p){return p.status!=='deleted';});
     var biz = PC_STORE.getBusinesses();
     var el=document.getElementById('admin-summary');
-    if(el) el.innerHTML='<div class="pc-grid"><div class="pc-panel"><h2>Publicaciones</h2><p class="pc-detail-price">'+pubs.length+'</p></div><div class="pc-panel"><h2>Negocios</h2><p class="pc-detail-price">'+biz.length+'</p></div><div class="pc-panel"><h2>Usuarios</h2><p class="pc-detail-price">'+PC_STORE.getUsers().length+'</p></div></div><p class="pc-note">Estados soportados: activa, pausada, vendida, eliminada. La moderación real requiere backend.</p>';
+    if(el) el.innerHTML='<div class="pc-grid"><div class="pc-panel"><h2>Publicaciones</h2><p class="pc-detail-price">'+pubs.length+'</p></div><div class="pc-panel"><h2>Negocios</h2><p class="pc-detail-price">'+biz.length+'</p></div><div class="pc-panel"><h2>Sesión</h2><p class="pc-detail-price">'+(u.username||u.name)+'</p></div></div><p class="pc-note">Panel base: reportes visibles abajo. Moderación avanzada requiere más endpoints.</p>';
   });
 </script>
 <script src="/PalmaConecta/assets/js/pc.js"></script>

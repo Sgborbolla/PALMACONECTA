@@ -19,3 +19,13 @@ Fecha: 2026-12-03
 - Moderación/admin real con roles y permisos.
 - Subida real de imágenes/medios.
 - Búsqueda y filtros en servidor para escala.
+
+
+## Backend local (Python/SQLite) - progreso
+
+- Servidor: `python3 api/server.py` (sirve frontend + API en mismo origen).
+- DB: SQLite en `data/palmaconecta.db` con tablas para usuarios, sesiones, negocios, publicaciones, categorías/subcategorías, imágenes, conversaciones, mensajes, lecturas y reportes.
+- Auth: registro/login por nombre de usuario, hash PBKDF2, sesiones cookie HttpOnly + CSRF token para mutaciones.
+- API: publicaciones CRUD básico, negocios, conversaciones/mensajes, subida de imágenes, reportes.
+- Frontend: `store.js` usa API cuando está disponible y fallback a localStorage.
+- Pendiente aún: moderación/admin completa, verificación negocio, anti-spam/notificaciones real-time, edición completa con gestión de imágenes, hardening/producción.
