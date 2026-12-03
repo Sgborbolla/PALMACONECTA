@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Palma Conecta - Todo Palma, en un solo lugar.">
+    <title>Inmuebles - Palma Conecta</title>
+    <link rel="stylesheet" href="/PalmaConecta/assets/css/style.css?v=3">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="/PalmaConecta/index.html" aria-label="Palma Conecta">
+            <span class="brand-mark" aria-hidden="true">PC</span>
+            <span class="brand-text">
+                <span class="brand-name">Palma <span>Conecta</span></span>
+                <span class="brand-tagline" data-i18n="brand.tagline">Todo Palma, en un solo lugar.</span>
+            </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú" data-i18n-aria-label="nav.menuOpen">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+            <a href="/PalmaConecta/index.html" class="nav-link " data-i18n="nav.home">Inicio</a>
+            <a href="/PalmaConecta/pages/categories.html" class="nav-link " data-i18n="nav.categories">Categorías</a>
+            <a href="/PalmaConecta/pages/businesses.html" class="nav-link " data-i18n="nav.businesses">Negocios</a>
+            <a href="/PalmaConecta/pages/jobs.html" class="nav-link " data-i18n="nav.jobs">Empleo</a>
+            <a href="/PalmaConecta/pages/categories.html#municipios" class="nav-link" data-i18n="nav.municipalities">Municipios</a>
+            <div class="nav-actions">
+                <div class="lang-switch" role="group" aria-label="Idioma">
+                    <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                    <span class="lang-sep" aria-hidden="true">|</span>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <a href="/PalmaConecta/account/profile/index.html" class="nav-link nav-account " data-i18n="nav.account">Mi cuenta</a>
+                <a href="/PalmaConecta/account/register/index.html" class="btn btn-primary btn-post" data-i18n="nav.post">Publicar</a>
+            </div>
+        </nav>
+    </div>
+</header>
+<main class="site-main">
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow" data-i18n="cat.properties">Inmuebles</p>
+        <h1 data-i18n="properties.pageTitle">Inmuebles en Palma</h1>
+        <p class="section-desc" data-i18n="properties.pageDesc">Explora casas, alquileres y espacios disponibles en Palma Soriano.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="empty-state" role="status">
+            <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <h3 data-i18n="properties.emptyTitle">Aún no hay inmuebles publicados</h3>
+            <p data-i18n="properties.emptyText">Cuando se publiquen inmuebles reales, aparecerán aquí.</p>
+            <a href="/PalmaConecta/account/register/index.html" class="btn btn-primary" data-i18n="nav.post">Publicar</a>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <span class="brand-mark" aria-hidden="true">PC</span>
+                <div>
+                    <strong>Palma Conecta</strong>
+                    <p data-i18n="brand.tagline">Todo Palma, en un solo lugar.</p>
+                </div>
+            </div>
+            <p class="footer-about" data-i18n="footer.about">La plataforma comunitaria de Palma Soriano para descubrir negocios, servicios, empleos y oportunidades locales.</p>
+        </div>
+        <div class="footer-col">
+            <h3 data-i18n="footer.navigation">Navegación</h3>
+            <a href="/PalmaConecta/index.html" data-i18n="nav.home">Inicio</a>
+            <a href="/PalmaConecta/pages/categories.html" data-i18n="nav.categories">Categorías</a>
+            <a href="/PalmaConecta/pages/businesses.html" data-i18n="nav.businesses">Negocios</a>
+            <a href="/PalmaConecta/pages/jobs.html" data-i18n="nav.jobs">Empleo</a>
+        </div>
+        <div class="footer-col">
+            <h3 data-i18n="footer.info">Información</h3>
+            <a href="#" data-i18n="footer.contact">Contacto</a>
+            <a href="#" data-i18n="footer.terms">Términos y privacidad</a>
+            <span class="footer-note" data-i18n="footer.future">Espacios preparados para futuras secciones.</span>
+        </div>
+        <div class="footer-col">
+            <h3 data-i18n="footer.creatorTitle">Creación</h3>
+            <p data-i18n="footer.creator">QBA Diseño y FREEMAN y Diseño.</p>
+            <p class="footer-small" data-i18n="footer.direct">Palma Conecta conecta personas directamente, sin intermediarios ni pagos en línea.</p>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>&copy; <span id="current-year"></span> QBA Diseño y FREEMAN y Diseño. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+    </div>
+</footer>
+<script src="/PalmaConecta/assets/js/app.js?v=3"></script>
+</body>
+</html>

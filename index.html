@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#087b91">
+  <meta name="description" content="Palma Conecta: compra, vende, encuentra negocios, servicios y oportunidades en Palma Soriano.">
+  <meta name="author" content="QBA DISEÑO y FREEMAN Y DISEÑO">
+
+  <title>Palma Conecta | Todo Palma, en un solo lugar</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<div class="site-wrapper" id="inicio">
+
+  <!-- ==================================
+       ENCABEZADO PRINCIPAL
+  =================================== -->
+
+  <header class="main-header">
+
+    <a href="#inicio" class="brand" aria-label="Palma Conecta - Inicio">
+
+      <div class="brand-symbol" aria-hidden="true">
+        <span>🌴</span>
+      </div>
+
+      <div class="brand-text">
+        <strong>Palma Conecta</strong>
+        <small data-i18n="brand_slogan">
+          Publica · Encuentra · Contacta
+        </small>
+      </div>
+
+    </a>
+
+    <div class="header-content">
+
+      <!-- NAVEGACIÓN DE ESCRITORIO -->
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+
+        <a href="#inicio" class="nav-item active">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span data-i18n="home">Inicio</span>
+        </a>
+
+        <a href="#categorias" class="nav-item">
+          <span class="nav-icon" aria-hidden="true">☷</span>
+          <span data-i18n="categories">Categorías</span>
+        </a>
+
+        <a href="#municipios" class="nav-item">
+          <span class="nav-icon" aria-hidden="true">📍</span>
+          <span data-i18n="municipalities">Municipios</span>
+        </a>
+
+        <a href="#negocios" class="nav-item">
+          <span class="nav-icon" aria-hidden="true">🏪</span>
+          <span data-i18n="businesses">Negocios</span>
+        </a>
+
+        <a href="#empleo" class="nav-item">
+          <span class="nav-icon" aria-hidden="true">💼</span>
+          <span data-i18n="jobs">Empleo</span>
+        </a>
+
+        <a href="#publicar" class="nav-item publish-nav">
+          <span class="publish-plus" aria-hidden="true">+</span>
+          <span data-i18n="publish">Publicar</span>
+        </a>
+
+        <a href="#cuenta" class="nav-item">
+          <span class="nav-icon" aria-hidden="true">♙</span>
+          <span data-i18n="account">Mi Cuenta</span>
+        </a>
+
+      </nav>
+
+      <!-- BUSCADOR PRINCIPAL -->
+
+      <div class="search-bar">
+
+        <form id="search-form" class="search-form" role="search">
+
+          <label class="search-input-wrap">
+
+            <span class="search-icon" aria-hidden="true">⌕</span>
+
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              placeholder="¿Qué estás buscando?"
+              data-i18n-placeholder="search_placeholder"
+              aria-label="¿Qué estás buscando?"
+              autocomplete="off"
+            >
+
+          </label>
+
+          <label class="location-select">
+
+            <span aria-hidden="true">📍</span>
+
+            <select id="location-select" name="location" aria-label="Seleccionar municipio">
+
+              <option value="palma" data-i18n="palma_soriano">
+                Palma Soriano
+              </option>
+
+            </select>
+
+          </label>
+
+          <button type="submit" class="search-button" data-i18n="search">
+            Buscar
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- SELECTOR DE IDIOMA -->
+
+    <div class="language-selector" aria-label="Seleccionar idioma">
+      <span class="lang-icon" aria-hidden="true">🌐</span>
+
+      <button
+        type="button"
+        class="language-btn lang-btn active"
+        data-language="es"
+        data-lang="es"
+        aria-pressed="true"
+      >ES</button>
+
+      <span aria-hidden="true">|</span>
+
+      <button
+        type="button"
+        class="language-btn lang-btn"
+        data-language="en"
+        data-lang="en"
+        aria-pressed="false"
+      >EN</button>
+
+    </div>
+
+    <!-- BOTÓN MENÚ MÓVIL -->
+
+    <button
+      type="button"
+      class="mobile-menu-button"
+      id="mobile-menu-button"
+      aria-label="Abrir menú"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+    >
+      <span aria-hidden="true">☰</span>
+    </button>
+
+  </header>
+
+
+  <!-- ==================================
+       MENÚ MÓVIL
+  =================================== -->
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil" hidden>
+
+    <a href="#inicio" data-i18n="home">Inicio</a>
+    <a href="#categorias" data-i18n="categories">Categorías</a>
+    <a href="#municipios" data-i18n="municipalities">Municipios</a>
+    <a href="#negocios" data-i18n="businesses">Negocios</a>
+    <a href="#servicios" data-i18n="services">Servicios</a>
+    <a href="#inmuebles" data-i18n="properties">Inmuebles</a>
+    <a href="#empleo" data-i18n="jobs">Empleo</a>
+    <a href="#busco" data-i18n="wanted">Busco</a>
+    <a href="#publicar" data-i18n="publish">Publicar</a>
+    <a href="#cuenta" data-i18n="account">Mi cuenta</a>
+
+  </nav>
+
+
+  <main>
+
+    <!-- ==================================
+         PORTADA PRINCIPAL
+    =================================== -->
+
+    <section class="hero" aria-label="Bienvenida a Palma Conecta">
+
+      <div class="hero-content">
+
+        <h1>Palma Conecta</h1>
+
+        <p data-i18n="hero_description">
+          Compra, vende, ofrece servicios
+          y encuentra lo que necesitas en Palma Soriano.
+        </p>
+
+        <span class="hero-decoration" aria-hidden="true"></span>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================================
+         SECCIONES GENERALES
+    =================================== -->
+
+    <section class="categories-section" id="secciones-generales" aria-label="Secciones generales">
+
+      <a href="#comprar-vender" class="category-card category-buy" id="comprar">
+        <span class="category-icon" aria-hidden="true">🛒</span>
+        <strong data-i18n="buy_sell">Comprar y vender</strong>
+      </a>
+
+      <a href="#empleo" class="category-card category-jobs">
+        <span class="category-icon" aria-hidden="true">💼</span>
+        <strong data-i18n="jobs">Empleo</strong>
+      </a>
+
+      <a href="#busco" class="category-card category-wanted">
+        <span class="category-icon" aria-hidden="true">🔎</span>
+        <strong data-i18n="wanted">Busco</strong>
+      </a>
+
+      <a href="#inmuebles" class="category-card category-properties">
+        <span class="category-icon" aria-hidden="true">🏠</span>
+        <strong data-i18n="properties">Inmuebles</strong>
+      </a>
+
+      <a href="#directorio-comercial" class="category-card category-business">
+        <span class="category-icon" aria-hidden="true">🏪</span>
+        <strong data-i18n="commercial_directory">Directorio comercial</strong>
+      </a>
+
+      <a href="#instituciones-publicas" class="category-card category-services">
+        <span class="category-icon" aria-hidden="true">🏛️</span>
+        <strong data-i18n="public_institutions">Instituciones y servicios públicos</strong>
+      </a>
+
+    </section>
+
+
+    <!-- ==================================
+         DIRECTORIO COMERCIAL / CATEGORÍAS
+    =================================== -->
+
+    <section class="content-panel" id="categorias" aria-label="Directorio comercial">
+      <div class="panel-heading">
+        <h2>
+          <span aria-hidden="true">🗂️</span>
+          <span data-i18n="commercial_directory_title">Directorio comercial</span>
+        </h2>
+      </div>
+      <div class="panel-body" id="directorio-comercial">
+
+        <div class="empty-content" style="margin-bottom:12px;">
+          <p data-i18n="commercial_directory_desc">Explora las categorías comerciales. Toca una categoría para ver sus subcategorías y los negocios registrados.</p>
+        </div>
+
+        <div class="empty-content" style="margin-bottom:16px;">
+          <label for="entity-type-filter"><strong data-i18n="entity_type_label">Tipo de entidad</strong></label>
+          <div style="margin-top:6px;">
+            <select id="entity-type-filter" name="entity-type" aria-label="Tipo de entidad" data-i18n-aria-label="entity_type_label">
+              <option value="" data-i18n="entity_type_all">Todos los tipos de entidad</option>
+              <option value="estatal" data-i18n="entity_state">Estatal</option>
+              <option value="mipyme-estatal" data-i18n="entity_mipyme_state">MIPYME estatal</option>
+              <option value="mipyme-privada" data-i18n="entity_mipyme_private">MIPYME privada</option>
+              <option value="tcp" data-i18n="entity_tcp">Trabajador por cuenta propia</option>
+              <option value="cooperativa-agropecuaria" data-i18n="entity_coop_agro">Cooperativa agropecuaria</option>
+              <option value="cooperativa-no-agropecuaria" data-i18n="entity_coop_non_agro">Cooperativa no agropecuaria</option>
+              <option value="empresa-mixta" data-i18n="entity_mixed">Empresa mixta</option>
+              <option value="empresa-extranjera-autorizada" data-i18n="entity_foreign">Empresa extranjera autorizada</option>
+              <option value="proyecto-desarrollo-local" data-i18n="entity_local_project">Proyecto de desarrollo local</option>
+              <option value="otra-modalidad-autorizada" data-i18n="entity_other">Otra modalidad autorizada</option>
+            </select>
+          </div>
+          <p style="margin-top:6px; font-size:13px; color:#71808b;" data-i18n="entity_type_note">Filtro independiente. No es una categoría comercial.</p>
+        </div>
+
+        <style>
+          #directorio-comercial .categories-section { padding: 8px 0; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; }
+          #directorio-comercial .category-card { min-height: 148px; padding: 18px 12px; gap: 12px; border-radius: 16px; }
+          #directorio-comercial .category-icon { font-size: 44px; line-height: 1.1; }
+          #directorio-comercial .category-card strong { font-size: 15px; line-height: 1.3; display: block; }
+          @media (max-width: 700px) {
+            #directorio-comercial .categories-section { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            #directorio-comercial .category-card { min-height: 124px; padding: 14px 8px; gap: 10px; }
+            #directorio-comercial .category-icon { font-size: 36px; }
+            #directorio-comercial .category-card strong { font-size: 13px; }
+          }
+        </style>
+        <div class="categories-section">
+
+          <a href="pages/categories.html#cat-comercio-tiendas" class="category-card category-business" id="cat-comercio-tiendas">
+            <span class="category-icon" aria-hidden="true">🏪</span>
+            <strong data-i18n="cat_1_name">Comercio y tiendas</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-gastronomia-alimentacion" class="category-card category-buy" id="cat-gastronomia-alimentacion">
+            <span class="category-icon" aria-hidden="true">🍽️</span>
+            <strong data-i18n="cat_2_name">Gastronomía y alimentación</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-agricultura-ganaderia-pesca" class="category-card category-services" id="cat-agricultura-ganaderia-pesca">
+            <span class="category-icon" aria-hidden="true">🌾</span>
+            <strong data-i18n="cat_3_name">Agricultura, ganadería y pesca</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-industria-fabricacion-produccion" class="category-card category-jobs" id="cat-industria-fabricacion-produccion">
+            <span class="category-icon" aria-hidden="true">🏭</span>
+            <strong data-i18n="cat_4_name">Industria, fabricación y producción</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-construccion-instalaciones" class="category-card category-properties" id="cat-construccion-instalaciones">
+            <span class="category-icon" aria-hidden="true">🏗️</span>
+            <strong data-i18n="cat_5_name">Construcción e instalaciones</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-automotores-transporte" class="category-card category-wanted" id="cat-automotores-transporte">
+            <span class="category-icon" aria-hidden="true">🚗</span>
+            <strong data-i18n="cat_6_name">Automotores y transporte</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-turismo-alojamiento" class="category-card category-buy" id="cat-turismo-alojamiento">
+            <span class="category-icon" aria-hidden="true">🏨</span>
+            <strong data-i18n="cat_7_name">Turismo y alojamiento</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-belleza-cuidado-personal" class="category-card category-business" id="cat-belleza-cuidado-personal">
+            <span class="category-icon" aria-hidden="true">💇</span>
+            <strong data-i18n="cat_8_name">Belleza y cuidado personal</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-servicios-domesticos-reparaciones" class="category-card category-services" id="cat-servicios-domesticos-reparaciones">
+            <span class="category-icon" aria-hidden="true">🔧</span>
+            <strong data-i18n="cat_9_name">Servicios domésticos y reparaciones</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-tecnologia-servicios-digitales" class="category-card category-wanted" id="cat-tecnologia-servicios-digitales">
+            <span class="category-icon" aria-hidden="true">💻</span>
+            <strong data-i18n="cat_10_name">Tecnología y servicios digitales</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-marketing-publicidad-comunicacion" class="category-card category-jobs" id="cat-marketing-publicidad-comunicacion">
+            <span class="category-icon" aria-hidden="true">📣</span>
+            <strong data-i18n="cat_11_name">Marketing, publicidad y comunicación</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-servicios-profesionales-tecnicos" class="category-card category-properties" id="cat-servicios-profesionales-tecnicos">
+            <span class="category-icon" aria-hidden="true">📋</span>
+            <strong data-i18n="cat_12_name">Servicios profesionales y técnicos</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-inmobiliarias-alquileres" class="category-card category-buy" id="cat-inmobiliarias-alquileres">
+            <span class="category-icon" aria-hidden="true">🏘️</span>
+            <strong data-i18n="cat_13_name">Inmobiliarias y alquileres</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-cultura-arte-entretenimiento" class="category-card category-business" id="cat-cultura-arte-entretenimiento">
+            <span class="category-icon" aria-hidden="true">🎭</span>
+            <strong data-i18n="cat_14_name">Cultura, arte y entretenimiento</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-deportes-recreacion" class="category-card category-services" id="cat-deportes-recreacion">
+            <span class="category-icon" aria-hidden="true">⚽</span>
+            <strong data-i18n="cat_15_name">Deportes y recreación</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-servicios-veterinarios-animales" class="category-card category-jobs" id="cat-servicios-veterinarios-animales">
+            <span class="category-icon" aria-hidden="true">🐾</span>
+            <strong data-i18n="cat_16_name">Servicios veterinarios y animales</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-servicios-ambientales-otros" class="category-card category-wanted" id="cat-servicios-ambientales-otros">
+            <span class="category-icon" aria-hidden="true">♻️</span>
+            <strong data-i18n="cat_17_name">Servicios ambientales y otros</strong>
+          </a>
+
+          <a href="pages/categories.html#cat-otras-actividades-autorizadas" class="category-card category-properties" id="cat-otras-actividades-autorizadas">
+            <span class="category-icon" aria-hidden="true">📌</span>
+            <strong data-i18n="cat_18_name">Otras actividades comerciales autorizadas</strong>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================
+         INSTITUCIONES Y SERVICIOS PÚBLICOS
+    =================================== -->
+
+    <section class="content-panel" id="instituciones-publicas" aria-label="Instituciones y Servicios Públicos">
+      <div class="panel-heading">
+        <h2>
+          <span aria-hidden="true">🏛️</span>
+          <span data-i18n="public_institutions_title">Instituciones y Servicios Públicos</span>
+        </h2>
+      </div>
+      <div class="panel-body">
+        <div class="empty-content" style="margin-bottom:12px;">
+          <p data-i18n="public_institutions_desc">Sección informativa independiente del directorio comercial. Estas fichas no son negocios privados, no tienen promoción comercial pagada y no incluyen botones de compra.</p>
+        </div>
+
+        <article class="empty-business" id="pub-salud">
+          <div class="empty-content">
+            <h3 data-i18n="pub_health_name">Salud pública</h3>
+            <p data-i18n="pub_health_sub">Hospitales, policlínicos, consultorios médicos, clínicas estomatológicas, hogares maternos, hogares de ancianos, farmacias estatales, laboratorios, bancos de sangre y servicios de urgencias.</p>
+          </div>
+        </article>
+
+        <article class="empty-business" id="pub-educacion">
+          <div class="empty-content">
+            <h3 data-i18n="pub_education_name">Educación pública</h3>
+            <p data-i18n="pub_education_sub">Círculos infantiles, escuelas primarias, secundarias básicas, preuniversitarios, politécnicos, universidades, escuelas especiales y centros de formación.</p>
+          </div>
+        </article>
+
+        <article class="empty-business" id="pub-administracion">
+          <div class="empty-content">
+            <h3 data-i18n="pub_admin_name">Administración y atención ciudadana</h3>
+            <p data-i18n="pub_admin_sub">Oficinas municipales, registros civiles, oficinas de trámites, oficinas tributarias, servicios de vivienda y atención a la población.</p>
+          </div>
+        </article>
+
+        <article class="empty-business" id="pub-servicios-basicos">
+          <div class="empty-content">
+            <h3 data-i18n="pub_basic_name">Servicios básicos</h3>
+            <p data-i18n="pub_basic_sub">Electricidad, agua, acueducto, gas, comunales, saneamiento y recogida de residuos.</p>
+          </div>
+        </article>
+
+        <article class="empty-business" id="pub-otras-instituciones">
+          <div class="empty-content">
+            <h3 data-i18n="pub_other_name">Otras instituciones</h3>
+            <p data-i18n="pub_other_sub">Correos, bibliotecas, museos, casas de cultura, instalaciones deportivas públicas, terminales de transporte y servicios funerarios.</p>
+          </div>
+        </article>
+
+        <div class="empty-content" style="margin-top:8px; font-size:13px; color:#71808b;">
+          <p data-i18n="public_institutions_note">No se cobra por consultar información de salud o educación pública.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================
+         SECCIONES GENERALES - CONTENIDO
+    =================================== -->
+
+    <section class="content-panel" id="comprar-vender" aria-label="Comprar y vender">
+      <div class="panel-heading">
+        <h2>
+          <span aria-hidden="true">🛒</span>
+          <span data-i18n="buy_sell">Comprar y vender</span>
+        </h2>
+      </div>
+      <div class="panel-body">
+        <div class="empty-content">
+          <p data-i18n="buy_sell_desc">Anuncios clasificados con contacto directo entre compradores y vendedores. No hay carrito, checkout, pasarela de pago ni comisiones.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================
+         CONTENIDO PRINCIPAL
+    =================================== -->
+
+    <section class="content-grid">
+
+      <!-- NEGOCIOS DESTACADOS -->
+
+      <section class="content-panel" id="negocios">
+
+        <div class="panel-heading">
+
+          <h2>
+            <span aria-hidden="true">⭐</span>
+            <span data-i18n="featured_businesses">
+              Negocios destacados
+            </span>
+          </h2>
+
+          <a href="#negocios" data-i18n="see_all">
+            Ver todos →
+          </a>
+
+        </div>
+
+        <div class="panel-body">
+
+          <div class="empty-business">
+
+            <div class="empty-image business-image">
+              <span aria-hidden="true">🏪</span>
+            </div>
+
+            <div class="empty-content">
+
+              <h3 data-i18n="no_businesses">
+                Tu negocio puede aparecer aquí
+              </h3>
+
+              <p data-i18n="business_invitation">
+                Descubre negocios y emprendimientos de Palma Soriano.
+              </p>
+
+              <div class="empty-location">
+                <span aria-hidden="true">📍</span>
+                <span data-i18n="palma_soriano">Palma Soriano</span>
+              </div>
+
+              <a
+                href="#publicar"
+                class="contact-button"
+                data-i18n="publish_business"
+              >
+                Publicar mi negocio
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ÚLTIMAS PUBLICACIONES -->
+
+      <section class="content-panel" id="publicaciones">
+
+        <div class="panel-heading">
+
+          <h2>
+            <span aria-hidden="true">📢</span>
+            <span data-i18n="latest_posts">
+              Últimas publicaciones
+            </span>
+          </h2>
+
+          <a href="#publicaciones" data-i18n="see_all">
+            Ver todas →
+          </a>
+
+        </div>
+
+        <div class="panel-body">
+
+          <div class="empty-posts" id="empty-posts">
+
+            <span class="empty-posts-icon" aria-hidden="true">📦</span>
+
+            <h3 data-i18n="no_posts">
+              Todavía no hay anuncios publicados
+            </h3>
+
+            <p data-i18n="be_first">
+              ¡Sé el primero en publicar!
+            </p>
+
+            <a
+              href="#publicar"
+              class="text-action"
+              data-i18n="publish_now"
+            >
+              Publicar ahora →
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- EMPLEO -->
+      <section class="content-panel" id="empleo" aria-label="Empleo">
+        <div class="panel-heading">
+          <h2>
+            <span aria-hidden="true">💼</span>
+            <span data-i18n="jobs">Empleo</span>
+          </h2>
+        </div>
+        <div class="panel-body">
+          <div class="empty-content">
+            <p data-i18n="jobs_section_desc">Ofertas y búsquedas de empleo con contacto directo. Sección general independiente del directorio comercial.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUSCO -->
+      <section class="content-panel" id="busco" aria-label="Busco">
+        <div class="panel-heading">
+          <h2>
+            <span aria-hidden="true">🔎</span>
+            <span data-i18n="wanted">Busco</span>
+          </h2>
+        </div>
+        <div class="panel-body">
+          <div class="empty-content">
+            <p data-i18n="wanted_section_desc">Publicaciones de personas que buscan productos, servicios u oportunidades. Contacto directo, sin intermediación.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INMUEBLES -->
+      <section class="content-panel" id="inmuebles" aria-label="Inmuebles">
+        <div class="panel-heading">
+          <h2>
+            <span aria-hidden="true">🏠</span>
+            <span data-i18n="properties">Inmuebles</span>
+          </h2>
+        </div>
+        <div class="panel-body">
+          <div class="empty-content">
+            <p data-i18n="properties_section_desc">Anuncios de inmuebles y alquileres con contacto directo. Sección general independiente del directorio comercial.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMNA DE PROMOCIONES -->
+
+      <aside class="promotions-column">
+
+        <section class="business-promo" id="publicar">
+
+          <div class="promo-text">
+
+            <h2 data-i18n="have_business">
+              ¿Tienes un negocio?
+            </h2>
+
+            <p data-i18n="promote_business">
+              ¡Destaca tus servicios en Palma Conecta!
+            </p>
+
+            <a
+              href="#cuenta"
+              class="promo-button"
+              data-i18n="publish_now"
+            >
+              Publicar ahora →
+            </a>
+
+          </div>
+
+          <span class="promo-illustration" aria-hidden="true">
+            🏬
+          </span>
+
+        </section>
+
+
+        <section class="community-promo">
+
+          <div class="community-text">
+
+            <h2 data-i18n="community_title">
+              Nuestra comunidad crece contigo
+            </h2>
+
+          </div>
+
+          <span class="community-icon" aria-hidden="true">
+            🤝
+          </span>
+
+        </section>
+
+      </aside>
+
+    </section>
+
+
+    <!-- ==================================
+         MUNICIPIOS
+    =================================== -->
+
+    <section class="municipalities-section" id="municipios">
+
+      <h2 data-i18n="municipality_section_title">
+        Conecta con tu municipio
+      </h2>
+
+      <p data-i18n="municipality_section_description">
+        Palma Soriano es nuestro punto de partida.
+      </p>
+
+      <div class="municipality-card">
+
+        <span aria-hidden="true">📍</span>
+
+        <strong data-i18n="palma_soriano">
+          Palma Soriano
+        </strong>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- ==================================
+       VENTAJAS DE LA PLATAFORMA
+  =================================== -->
+
+  <section class="advantages-bar">
+
+    <div class="advantage">
+
+      <span aria-hidden="true">⚡</span>
+
+      <strong data-i18n="fast_light">
+        Rápido y ligero
+      </strong>
+
+    </div>
+
+    <div class="advantage">
+
+      <span aria-hidden="true">📱</span>
+
+      <strong data-i18n="mobile_ready">
+        Adaptado a móviles
+      </strong>
+
+    </div>
+
+    <div class="advantage">
+
+      <span aria-hidden="true">🛡️</span>
+
+      <strong data-i18n="safe_reliable">
+        Seguro y confiable
+      </strong>
+
+    </div>
+
+    <div class="advantage">
+
+      <span aria-hidden="true">👥</span>
+
+      <strong data-i18n="for_our_people">
+        Para nuestra gente
+      </strong>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================
+       NAVEGACIÓN INFERIOR MÓVIL
+  =================================== -->
+
+  <nav class="mobile-bottom-nav" aria-label="Navegación inferior móvil">
+
+    <a href="#inicio" class="bottom-nav-item">
+
+      <span aria-hidden="true">⌂</span>
+
+      <small data-i18n="home">Inicio</small>
+
+    </a>
+
+    <a href="#categorias" class="bottom-nav-item">
+
+      <span aria-hidden="true">☷</span>
+
+      <small data-i18n="categories">Categorías</small>
+
+    </a>
+
+    <a href="#publicar" class="mobile-add" aria-label="Publicar">
+
+      <span aria-hidden="true">+</span>
+
+    </a>
+
+    <a href="#mensajes" class="bottom-nav-item">
+
+      <span aria-hidden="true">✉</span>
+
+      <small data-i18n="messages">Mensajes</small>
+
+    </a>
+
+    <a href="#cuenta" class="bottom-nav-item">
+
+      <span aria-hidden="true">♙</span>
+
+      <small data-i18n="profile">Perfil</small>
+
+    </a>
+
+  </nav>
+
+
+  <!-- ==================================
+       PIE DE PÁGINA
+  =================================== -->
+
+  <footer class="site-footer">
+
+    <div class="footer-brand">
+
+      <strong>Palma Conecta</strong>
+
+      <p data-i18n="brand_slogan">
+        Publica · Encuentra · Contacta
+      </p>
+
+    </div>
+
+    <div class="footer-credit">
+
+      <p>
+        © <span id="current-year">2026</span>
+        Palma Conecta.
+      </p>
+
+      <p data-i18n="footer_creator">
+        Creado por QBA DISEÑO Y FFREEMA Y DISEÑO
+      </p>
+
+    </div>
+
+  </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT PRINCIPAL -->
+
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
