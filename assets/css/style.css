@@ -82,23 +82,23 @@ button {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 2px;
   min-width: 0;
   justify-self: start;
   color: var(--blue-deep);
 }
 
 .brand-symbol {
-  width: 64px;
-  height: 64px;
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .brand-logo {
-  width: 64px;
-  height: 64px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
   display: block;
 }
