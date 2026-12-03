@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Palma Conecta - Todo Palma, en un solo lugar.">
     <title>Busco - Palma Conecta</title>
-    <link rel="stylesheet" href="/PalmaConecta/assets/css/style.css?v=3">
+    <link rel="stylesheet" href="/PalmaConecta/assets/css/style.css?v=4">
 </head>
 <body>
 
@@ -25,11 +25,14 @@
         <a href="/PalmaConecta/pages/categories.html#municipios" class="nav-item"><span class="nav-icon" aria-hidden="true">📍</span><span data-i18n="municipalities">Municipios</span></a>
         <a href="/PalmaConecta/pages/businesses.html" class="nav-item"><span class="nav-icon" aria-hidden="true">🏪</span><span data-i18n="businesses">Negocios</span></a>
         <a href="/PalmaConecta/pages/jobs.html" class="nav-item"><span class="nav-icon" aria-hidden="true">💼</span><span data-i18n="jobs">Empleo</span></a>
-        <a href="/PalmaConecta/pages/categories.html#directorio-comercial" class="nav-item publish-nav"><span class="publish-plus" aria-hidden="true">+</span><span data-i18n="publish">Publicar</span></a>
-        <a href="/PalmaConecta/account/profile/index.html" class="nav-item"><span class="nav-icon" aria-hidden="true">♙</span><span data-i18n="account">Mi Cuenta</span></a>
+        <a href="/PalmaConecta/pages/messages.html" class="nav-item" data-auth="logged-in" style="display:none"><span class="nav-icon" aria-hidden="true">✉</span><span data-i18n="messages">Mensajes</span><span class="pc-nav-badge" data-unread-badge style="display:none">0</span></a>
+        <a href="/PalmaConecta/pages/publish.html" class="nav-item publish-nav" data-auth="logged-out"><span class="publish-plus" aria-hidden="true">+</span><span data-i18n="publish">Publicar</span></a>
+        <a href="/PalmaConecta/pages/publish.html" class="nav-item publish-nav" data-auth="logged-in" style="display:none"><span class="publish-plus" aria-hidden="true">+</span><span data-i18n="publish">Publicar</span></a>
+        <a href="/PalmaConecta/account/login/index.html" class="nav-item" data-auth="logged-out"><span class="nav-icon" aria-hidden="true">♙</span><span data-i18n="account">Mi Cuenta</span></a>
+        <a href="/PalmaConecta/account/profile/index.html" class="nav-item" data-auth="logged-in" style="display:none"><span class="nav-icon" aria-hidden="true">♙</span><span data-i18n="account">Mi Cuenta</span></a>
       </nav>
       <div class="search-bar">
-        <form id="search-form" class="search-form" role="search">
+        <form id="search-form" class="search-form" role="search" action="/PalmaConecta/pages/search.html">
           <label class="search-input-wrap">
             <span class="search-icon" aria-hidden="true">⌕</span>
             <input type="search" id="search-input" name="q" placeholder="¿Qué estás buscando?" data-i18n-placeholder="search_placeholder" aria-label="¿Qué estás buscando?" autocomplete="off">
@@ -63,8 +66,11 @@
     <a href="/PalmaConecta/pages/properties.html" data-i18n="properties">Inmuebles</a>
     <a href="/PalmaConecta/pages/jobs.html" data-i18n="jobs">Empleo</a>
     <a href="/PalmaConecta/pages/wanted.html" data-i18n="wanted">Busco</a>
-    <a href="/PalmaConecta/pages/categories.html#directorio-comercial" data-i18n="publish">Publicar</a>
-    <a href="/PalmaConecta/account/profile/index.html" data-i18n="account">Mi cuenta</a>
+    <a href="/PalmaConecta/pages/publish.html" data-auth="logged-out" data-i18n="publish">Publicar</a>
+    <a href="/PalmaConecta/account/profile/index.html" data-auth="logged-in" style="display:none" data-i18n="publish">Publicar</a>
+    <a href="/PalmaConecta/pages/messages.html" data-auth="logged-in" style="display:none" data-i18n="messages">Mensajes</a>
+    <a href="/PalmaConecta/account/login/index.html" data-auth="logged-out" data-i18n="account">Mi cuenta</a>
+    <a href="/PalmaConecta/account/profile/index.html" data-auth="logged-in" style="display:none" data-i18n="account">Mi cuenta</a>
   </nav>
   <main>
 <section class="page-hero">
@@ -76,12 +82,7 @@
 </section>
 <section class="section">
     <div class="container">
-        <div class="empty-state" role="status">
-            <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></div>
-            <h3 data-i18n="wanted.emptyTitle">Aún no hay publicaciones de búsqueda</h3>
-            <p data-i18n="wanted.emptyText">¿Necesitas algo? Sé el primero en publicar lo que buscas.</p>
-            <a href="/PalmaConecta/account/register/index.html" class="btn btn-primary" data-i18n="nav.post">Publicar</a>
-        </div>
+        <div id="listings-wanted" data-listings-type="wanted"></div>
     </div>
 </section>
 
@@ -92,11 +93,15 @@
       <p data-i18n="brand_slogan">Publica · Encuentra · Contacta</p>
     </div>
     <div class="footer-credit">
+      <div class="pc-creator-contact pc-creator-contact-inline"><p class="pc-creator-title">Contactar al creador</p><p class="pc-creator-phone">+53 58147030</p><div class="pc-contact-actions"><a class="btn btn-secondary pc-small pc-btn-wa" href="https://wa.me/5358147030" target="_blank" rel="noopener"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.52 3.48A11.94 11.94 0 0012.03 0C5.4 0 .02 5.37.02 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.95 11.95 0 0012.03 24C18.65 24 24 18.63 24 12c0-3.2-1.24-6.21-3.48-8.52zM12.03 21.8a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.66.96.98-3.57-.23-.37A9.77 9.77 0 012.24 12c0-5.4 4.39-9.78 9.79-9.78 2.61 0 5.06 1.02 6.9 2.86a9.7 9.7 0 012.86 6.92c0 5.4-4.39 9.8-9.76 9.8zm5.36-7.34c-.29-.15-1.73-.86-2-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.45-1.72-1.62-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.73-.71 1.98-1.39.24-.68.24-1.27.17-1.39-.07-.12-.27-.2-.56-.35z"/></svg><span>WhatsApp</span></a><a class="btn btn-secondary pc-btn-call pc-small" href="tel:+5358147030"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 10.7a19.79 19.79 0 01-3.07-8.67A2 2 0 012.86 0h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.91 7.96a16 16 0 006.13 6.13l1.21-1.22a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0122 16.92z"/></svg><span>Llamar</span></a><a class="btn btn-secondary pc-btn-sms pc-small" href="sms:+5358147030"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>SMS</span></a></div></div>
       <p>© <span id="current-year">2026</span> Palma Conecta.</p>
       <p data-i18n="footer_creator">Creado por QBA DISEÑO Y FFREEMA Y DISEÑO</p>
     </div>
   </footer>
 </div>
+<script src="/PalmaConecta/assets/js/data.js"></script>
+<script src="/PalmaConecta/assets/js/store.js"></script>
 <script src="/PalmaConecta/assets/js/app.js"></script>
+<script src="/PalmaConecta/assets/js/pc.js"></script>
 </body>
 </html>

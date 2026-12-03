@@ -69,12 +69,21 @@
           <span data-i18n="jobs">Empleo</span>
         </a>
 
-        <a href="#publicar" class="nav-item publish-nav">
+        <a href="/PalmaConecta/pages/messages.html" class="nav-item" data-auth="logged-in" style="display:none"><span class="nav-icon" aria-hidden="true">✉</span><span data-i18n="messages">Mensajes</span><span class="pc-nav-badge" data-unread-badge style="display:none">0</span></a>
+        <a href="/PalmaConecta/account/register/index.html" class="nav-item publish-nav" data-auth="logged-out">
+          <span class="publish-plus" aria-hidden="true">+</span>
+          <span data-i18n="publish">Publicar</span>
+        </a>
+        <a href="/PalmaConecta/account/profile/index.html" class="nav-item publish-nav" data-auth="logged-in" style="display:none">
           <span class="publish-plus" aria-hidden="true">+</span>
           <span data-i18n="publish">Publicar</span>
         </a>
 
-        <a href="#cuenta" class="nav-item">
+        <a href="/PalmaConecta/account/login/index.html" class="nav-item" data-auth="logged-out">
+          <span class="nav-icon" aria-hidden="true">♙</span>
+          <span data-i18n="account">Mi Cuenta</span>
+        </a>
+        <a href="/PalmaConecta/account/profile/index.html" class="nav-item" data-auth="logged-in" style="display:none">
           <span class="nav-icon" aria-hidden="true">♙</span>
           <span data-i18n="account">Mi Cuenta</span>
         </a>
@@ -85,7 +94,7 @@
 
       <div class="search-bar">
 
-        <form id="search-form" class="search-form" role="search">
+        <form id="search-form" class="search-form" role="search" action="/PalmaConecta/pages/search.html">
 
           <label class="search-input-wrap">
 
@@ -182,8 +191,11 @@
     <a href="#inmuebles" data-i18n="properties">Inmuebles</a>
     <a href="#empleo" data-i18n="jobs">Empleo</a>
     <a href="#busco" data-i18n="wanted">Busco</a>
-    <a href="#publicar" data-i18n="publish">Publicar</a>
-    <a href="#cuenta" data-i18n="account">Mi cuenta</a>
+    <a href="/PalmaConecta/account/profile/index.html" data-auth="logged-in" style="display:none" data-i18n="publish">Publicar</a>
+    <a href="/PalmaConecta/pages/publish.html" data-auth="logged-out" data-i18n="publish">Publicar</a>
+    <a href="/PalmaConecta/pages/messages.html" data-auth="logged-in" style="display:none" data-i18n="messages">Mensajes</a>
+    <a href="/PalmaConecta/account/login/index.html" data-auth="logged-out" data-i18n="account">Mi cuenta</a>
+    <a href="/PalmaConecta/account/profile/index.html" data-auth="logged-in" style="display:none" data-i18n="account">Mi cuenta</a>
 
   </nav>
 
@@ -302,92 +314,92 @@
         </style>
         <div class="categories-section">
 
-          <a href="pages/categories.html#cat-comercio-tiendas" class="category-card category-business" id="cat-comercio-tiendas">
+          <a href="/PalmaConecta/pages/category.html?cat=comercio-tiendas" class="category-card category-business" id="cat-comercio-tiendas">
             <span class="category-icon" aria-hidden="true">🏪</span>
             <strong data-i18n="cat_1_name">Comercio y tiendas</strong>
           </a>
 
-          <a href="pages/categories.html#cat-gastronomia-alimentacion" class="category-card category-buy" id="cat-gastronomia-alimentacion">
+          <a href="/PalmaConecta/pages/category.html?cat=gastronomia-alimentacion" class="category-card category-buy" id="cat-gastronomia-alimentacion">
             <span class="category-icon" aria-hidden="true">🍽️</span>
             <strong data-i18n="cat_2_name">Gastronomía y alimentación</strong>
           </a>
 
-          <a href="pages/categories.html#cat-agricultura-ganaderia-pesca" class="category-card category-services" id="cat-agricultura-ganaderia-pesca">
+          <a href="/PalmaConecta/pages/category.html?cat=agricultura-ganaderia-pesca" class="category-card category-services" id="cat-agricultura-ganaderia-pesca">
             <span class="category-icon" aria-hidden="true">🌾</span>
             <strong data-i18n="cat_3_name">Agricultura, ganadería y pesca</strong>
           </a>
 
-          <a href="pages/categories.html#cat-industria-fabricacion-produccion" class="category-card category-jobs" id="cat-industria-fabricacion-produccion">
+          <a href="/PalmaConecta/pages/category.html?cat=industria-fabricacion-produccion" class="category-card category-jobs" id="cat-industria-fabricacion-produccion">
             <span class="category-icon" aria-hidden="true">🏭</span>
             <strong data-i18n="cat_4_name">Industria, fabricación y producción</strong>
           </a>
 
-          <a href="pages/categories.html#cat-construccion-instalaciones" class="category-card category-properties" id="cat-construccion-instalaciones">
+          <a href="/PalmaConecta/pages/category.html?cat=construccion-instalaciones" class="category-card category-properties" id="cat-construccion-instalaciones">
             <span class="category-icon" aria-hidden="true">🏗️</span>
             <strong data-i18n="cat_5_name">Construcción e instalaciones</strong>
           </a>
 
-          <a href="pages/categories.html#cat-automotores-transporte" class="category-card category-wanted" id="cat-automotores-transporte">
+          <a href="/PalmaConecta/pages/category.html?cat=automotores-transporte" class="category-card category-wanted" id="cat-automotores-transporte">
             <span class="category-icon" aria-hidden="true">🚗</span>
             <strong data-i18n="cat_6_name">Automotores y transporte</strong>
           </a>
 
-          <a href="pages/categories.html#cat-turismo-alojamiento" class="category-card category-buy" id="cat-turismo-alojamiento">
+          <a href="/PalmaConecta/pages/category.html?cat=turismo-alojamiento" class="category-card category-buy" id="cat-turismo-alojamiento">
             <span class="category-icon" aria-hidden="true">🏨</span>
             <strong data-i18n="cat_7_name">Turismo y alojamiento</strong>
           </a>
 
-          <a href="pages/categories.html#cat-belleza-cuidado-personal" class="category-card category-business" id="cat-belleza-cuidado-personal">
+          <a href="/PalmaConecta/pages/category.html?cat=belleza-cuidado-personal" class="category-card category-business" id="cat-belleza-cuidado-personal">
             <span class="category-icon" aria-hidden="true">💇</span>
             <strong data-i18n="cat_8_name">Belleza y cuidado personal</strong>
           </a>
 
-          <a href="pages/categories.html#cat-servicios-domesticos-reparaciones" class="category-card category-services" id="cat-servicios-domesticos-reparaciones">
+          <a href="/PalmaConecta/pages/category.html?cat=servicios-domesticos-reparaciones" class="category-card category-services" id="cat-servicios-domesticos-reparaciones">
             <span class="category-icon" aria-hidden="true">🔧</span>
             <strong data-i18n="cat_9_name">Servicios domésticos y reparaciones</strong>
           </a>
 
-          <a href="pages/categories.html#cat-tecnologia-servicios-digitales" class="category-card category-wanted" id="cat-tecnologia-servicios-digitales">
+          <a href="/PalmaConecta/pages/category.html?cat=tecnologia-servicios-digitales" class="category-card category-wanted" id="cat-tecnologia-servicios-digitales">
             <span class="category-icon" aria-hidden="true">💻</span>
             <strong data-i18n="cat_10_name">Tecnología y servicios digitales</strong>
           </a>
 
-          <a href="pages/categories.html#cat-marketing-publicidad-comunicacion" class="category-card category-jobs" id="cat-marketing-publicidad-comunicacion">
+          <a href="/PalmaConecta/pages/category.html?cat=marketing-publicidad-comunicacion" class="category-card category-jobs" id="cat-marketing-publicidad-comunicacion">
             <span class="category-icon" aria-hidden="true">📣</span>
             <strong data-i18n="cat_11_name">Marketing, publicidad y comunicación</strong>
           </a>
 
-          <a href="pages/categories.html#cat-servicios-profesionales-tecnicos" class="category-card category-properties" id="cat-servicios-profesionales-tecnicos">
+          <a href="/PalmaConecta/pages/category.html?cat=servicios-profesionales-tecnicos" class="category-card category-properties" id="cat-servicios-profesionales-tecnicos">
             <span class="category-icon" aria-hidden="true">📋</span>
             <strong data-i18n="cat_12_name">Servicios profesionales y técnicos</strong>
           </a>
 
-          <a href="pages/categories.html#cat-inmobiliarias-alquileres" class="category-card category-buy" id="cat-inmobiliarias-alquileres">
+          <a href="/PalmaConecta/pages/category.html?cat=inmobiliarias-alquileres" class="category-card category-buy" id="cat-inmobiliarias-alquileres">
             <span class="category-icon" aria-hidden="true">🏘️</span>
             <strong data-i18n="cat_13_name">Inmobiliarias y alquileres</strong>
           </a>
 
-          <a href="pages/categories.html#cat-cultura-arte-entretenimiento" class="category-card category-business" id="cat-cultura-arte-entretenimiento">
+          <a href="/PalmaConecta/pages/category.html?cat=cultura-arte-entretenimiento" class="category-card category-business" id="cat-cultura-arte-entretenimiento">
             <span class="category-icon" aria-hidden="true">🎭</span>
             <strong data-i18n="cat_14_name">Cultura, arte y entretenimiento</strong>
           </a>
 
-          <a href="pages/categories.html#cat-deportes-recreacion" class="category-card category-services" id="cat-deportes-recreacion">
+          <a href="/PalmaConecta/pages/category.html?cat=deportes-recreacion" class="category-card category-services" id="cat-deportes-recreacion">
             <span class="category-icon" aria-hidden="true">⚽</span>
             <strong data-i18n="cat_15_name">Deportes y recreación</strong>
           </a>
 
-          <a href="pages/categories.html#cat-servicios-veterinarios-animales" class="category-card category-jobs" id="cat-servicios-veterinarios-animales">
+          <a href="/PalmaConecta/pages/category.html?cat=servicios-veterinarios-animales" class="category-card category-jobs" id="cat-servicios-veterinarios-animales">
             <span class="category-icon" aria-hidden="true">🐾</span>
             <strong data-i18n="cat_16_name">Servicios veterinarios y animales</strong>
           </a>
 
-          <a href="pages/categories.html#cat-servicios-ambientales-otros" class="category-card category-wanted" id="cat-servicios-ambientales-otros">
+          <a href="/PalmaConecta/pages/category.html?cat=servicios-ambientales-otros" class="category-card category-wanted" id="cat-servicios-ambientales-otros">
             <span class="category-icon" aria-hidden="true">♻️</span>
             <strong data-i18n="cat_17_name">Servicios ambientales y otros</strong>
           </a>
 
-          <a href="pages/categories.html#cat-otras-actividades-autorizadas" class="category-card category-properties" id="cat-otras-actividades-autorizadas">
+          <a href="/PalmaConecta/pages/category.html?cat=otras-actividades-autorizadas" class="category-card category-properties" id="cat-otras-actividades-autorizadas">
             <span class="category-icon" aria-hidden="true">📌</span>
             <strong data-i18n="cat_18_name">Otras actividades comerciales autorizadas</strong>
           </a>
@@ -499,40 +511,7 @@
         </div>
 
         <div class="panel-body">
-
-          <div class="empty-business">
-
-            <div class="empty-image business-image">
-              <span aria-hidden="true">🏪</span>
-            </div>
-
-            <div class="empty-content">
-
-              <h3 data-i18n="no_businesses">
-                Tu negocio puede aparecer aquí
-              </h3>
-
-              <p data-i18n="business_invitation">
-                Descubre negocios y emprendimientos de Palma Soriano.
-              </p>
-
-              <div class="empty-location">
-                <span aria-hidden="true">📍</span>
-                <span data-i18n="palma_soriano">Palma Soriano</span>
-              </div>
-
-              <a
-                href="#publicar"
-                class="contact-button"
-                data-i18n="publish_business"
-              >
-                Publicar mi negocio
-              </a>
-
-            </div>
-
-          </div>
-
+          <div id="featured-businesses"></div>
         </div>
 
       </section>
@@ -558,29 +537,7 @@
         </div>
 
         <div class="panel-body">
-
-          <div class="empty-posts" id="empty-posts">
-
-            <span class="empty-posts-icon" aria-hidden="true">📦</span>
-
-            <h3 data-i18n="no_posts">
-              Todavía no hay anuncios publicados
-            </h3>
-
-            <p data-i18n="be_first">
-              ¡Sé el primero en publicar!
-            </p>
-
-            <a
-              href="#publicar"
-              class="text-action"
-              data-i18n="publish_now"
-            >
-              Publicar ahora →
-            </a>
-
-          </div>
-
+          <div id="latest-publications"></div>
         </div>
 
       </section>
@@ -647,13 +604,8 @@
               ¡Destaca tus servicios en Palma Conecta!
             </p>
 
-            <a
-              href="#cuenta"
-              class="promo-button"
-              data-i18n="publish_now"
-            >
-              Publicar ahora →
-            </a>
+            <a href="/PalmaConecta/account/register/index.html" class="promo-button" data-auth="logged-out" data-i18n="publish_now">Publicar ahora →</a>
+            <a href="/PalmaConecta/account/profile/index.html" class="promo-button" data-auth="logged-in" style="display:none" data-i18n="publish_now">Publicar ahora →</a>
 
           </div>
 
@@ -786,13 +738,18 @@
 
     </a>
 
-    <a href="#publicar" class="mobile-add" aria-label="Publicar">
+    <a href="/PalmaConecta/account/register/index.html" class="mobile-add" aria-label="Publicar" data-auth="logged-out">
+
+      <span aria-hidden="true">+</span>
+
+    </a>
+    <a href="/PalmaConecta/account/profile/index.html#nueva-publicacion" class="mobile-add" aria-label="Publicar" data-auth="logged-in" style="display:none">
 
       <span aria-hidden="true">+</span>
 
     </a>
 
-    <a href="#mensajes" class="bottom-nav-item">
+    <a href="/PalmaConecta/pages/messages.html" class="bottom-nav-item">
 
       <span aria-hidden="true">✉</span>
 
@@ -800,7 +757,7 @@
 
     </a>
 
-    <a href="#cuenta" class="bottom-nav-item">
+    <a href="/PalmaConecta/account/login/index.html" class="bottom-nav-item" data-auth="logged-out">
 
       <span aria-hidden="true">♙</span>
 
@@ -828,6 +785,15 @@
     </div>
 
     <div class="footer-credit">
+      <div class="pc-creator-contact">
+        <p class="pc-creator-title">Contactar al creador</p>
+        <p class="pc-creator-phone">+53 58147030</p>
+        <div class="pc-contact-actions">
+          <a class="btn btn-secondary pc-small pc-btn-wa" href="https://wa.me/5358147030" target="_blank" rel="noopener"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.52 3.48A11.94 11.94 0 0012.03 0C5.4 0 .02 5.37.02 12c0 2.11.55 4.17 1.6 5.99L0 24l6.17-1.62A11.95 11.95 0 0012.03 24C18.65 24 24 18.63 24 12c0-3.2-1.24-6.21-3.48-8.52zM12.03 21.8a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.66.96.98-3.57-.23-.37A9.77 9.77 0 012.24 12c0-5.4 4.39-9.78 9.79-9.78 2.61 0 5.06 1.02 6.9 2.86a9.7 9.7 0 012.86 6.92c0 5.4-4.39 9.8-9.76 9.8zm5.36-7.34c-.29-.15-1.73-.86-2-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.45-1.72-1.62-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.73-.71 1.98-1.39.24-.68.24-1.27.17-1.39-.07-.12-.27-.2-.56-.35z"/></svg><span>WhatsApp</span></a>
+          <a class="btn btn-secondary pc-btn-call pc-small" href="tel:+5358147030"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 10.7a19.79 19.79 0 01-3.07-8.67A2 2 0 012.86 0h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.91 7.96a16 16 0 006.13 6.13l1.21-1.22a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0122 16.92z"/></svg><span>Llamar</span></a>
+          <a class="btn btn-secondary pc-btn-sms pc-small" href="sms:+5358147030"><svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>SMS</span></a>
+        </div>
+      </div>
 
       <p>
         © <span id="current-year">2026</span>
@@ -847,7 +813,10 @@
 
 <!-- JAVASCRIPT PRINCIPAL -->
 
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/pc.js"></script>
 
 </body>
 </html>

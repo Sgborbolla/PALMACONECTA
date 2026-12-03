@@ -201,7 +201,31 @@
       'fast_light': 'Rápido y ligero',
       'mobile_ready': 'Adaptado a móviles',
       'safe_reliable': 'Seguro y confiable',
-      'for_our_people': 'Para nuestra gente'
+      'for_our_people': 'Para nuestra gente',
+      'account.login': 'Iniciar sesión',
+      'account.register': 'Crear cuenta',
+      'account.logout': 'Cerrar sesión',
+      'account.profile': 'Mi cuenta',
+      'listing.detail': 'Detalle de publicación',
+      'listing.back': 'Volver',
+      'listing.contact': 'Contacto directo',
+      'listing.call': 'Llamar',
+      'listing.whatsapp': 'WhatsApp',
+      'listing.location': 'Ubicación',
+      'listing.category': 'Categoría',
+      'listing.seller': 'Vendedor / Negocio',
+      'listing.no_contact': 'Contacto no disponible.',
+      'listing.note': 'Sin carrito, sin pagos en línea ni comisiones. Contacto directo.',
+      'filter.subcategory': 'Subcategoría',
+      'filter.all_subcategories': 'Todas las subcategorías',
+      'filter.all_locations': 'Todas las ubicaciones',
+      'clear_filters': 'Limpiar filtros',
+      'results.publications': 'Publicaciones',
+      'results.businesses': 'Negocios',
+      'status.active': 'Activa',
+      'status.paused': 'Pausada',
+      'status.sold': 'Vendida',
+      'status.deleted': 'Eliminada'
     },
     en: {
       'brand.tagline': 'All of Palma, in one place.',
@@ -394,7 +418,31 @@
       'fast_light': 'Fast and lightweight',
       'mobile_ready': 'Mobile ready',
       'safe_reliable': 'Safe and reliable',
-      'for_our_people': 'For our people'
+      'for_our_people': 'For our people',
+      'account.login': 'Log in',
+      'account.register': 'Create account',
+      'account.logout': 'Log out',
+      'account.profile': 'My account',
+      'listing.detail': 'Listing detail',
+      'listing.back': 'Back',
+      'listing.contact': 'Direct contact',
+      'listing.call': 'Call',
+      'listing.whatsapp': 'WhatsApp',
+      'listing.location': 'Location',
+      'listing.category': 'Category',
+      'listing.seller': 'Seller / Business',
+      'listing.no_contact': 'Contact unavailable.',
+      'listing.note': 'No cart, no online payments, no commissions. Direct contact.',
+      'filter.subcategory': 'Subcategory',
+      'filter.all_subcategories': 'All subcategories',
+      'filter.all_locations': 'All locations',
+      'clear_filters': 'Clear filters',
+      'results.publications': 'Listings',
+      'results.businesses': 'Businesses',
+      'status.active': 'Active',
+      'status.paused': 'Paused',
+      'status.sold': 'Sold',
+      'status.deleted': 'Deleted'
     }
   };
 
@@ -459,6 +507,7 @@
     }
 
     saveLang(lang);
+    document.dispatchEvent(new CustomEvent('pc:langchange', { detail: { lang: lang } }));
   }
 
   function initLanguage() {
@@ -615,6 +664,15 @@
     }
 
     form.addEventListener('submit', function (e) {
+      var action = (form.getAttribute('action') || '').trim();
+      var q = (input.value || '').trim();
+      if (action) {
+        e.preventDefault();
+        var url = new URL(action, window.location.origin);
+        if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+        window.location.href = url.toString();
+        return;
+      }
       e.preventDefault();
       runSearch();
     });
