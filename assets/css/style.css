@@ -1211,8 +1211,10 @@ button {
 
 @media (max-width: 360px) {
 
-  .brand-symbol { height: 44px; }
-  .brand-logo { height: 44px; width: auto; max-width: 150px; }
+  .brand-symbol { height: 48px; }
+  .brand-logo { height: 48px; width: auto; max-width: 150px; }
+  .brand-text strong { font-size: 18px; }
+  .brand-text small { font-size: 9px; }
 
   .brand-text strong {
     font-size: 18px;
