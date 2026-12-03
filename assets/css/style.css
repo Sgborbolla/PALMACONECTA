@@ -89,9 +89,18 @@ button {
 }
 
 .brand-symbol {
-  font-size: 65px;
-  line-height: 1;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+}
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-text {
@@ -1152,6 +1161,7 @@ button {
     justify-content: center;
     gap: 1px;
     color: var(--blue-deep);
+    position: relative;
   }
 
   .bottom-nav-item span {
@@ -1161,6 +1171,21 @@ button {
 
   .bottom-nav-item small {
     font-size: 9px;
+    font-weight: 700;
+  }
+  .bottom-nav-item .pc-nav-badge {
+    position: absolute;
+    top: 0;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 10px;
+    line-height: 18px;
+    text-align: center;
     font-weight: 700;
   }
 
@@ -1186,8 +1211,9 @@ button {
 
 @media (max-width: 360px) {
 
-  .brand-symbol {
-    font-size: 29px;
+  .brand-symbol, .brand-logo {
+    width: 32px;
+    height: 32px;
   }
 
   .brand-text strong {
