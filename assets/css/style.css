@@ -89,16 +89,16 @@ button {
 }
 
 .brand-symbol {
-  height: 56px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .brand-logo {
-  height: 56px;
+  height: 72px;
   width: auto;
-  max-width: 190px;
+  max-width: 240px;
   object-fit: contain;
   display: block;
 }
@@ -1211,8 +1211,8 @@ button {
 
 @media (max-width: 360px) {
 
-  .brand-symbol { height: 34px; }
-  .brand-logo { height: 34px; width: auto; max-width: 120px; }
+  .brand-symbol { height: 44px; }
+  .brand-logo { height: 44px; width: auto; max-width: 150px; }
 
   .brand-text strong {
     font-size: 18px;
