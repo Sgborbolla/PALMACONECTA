@@ -196,6 +196,140 @@ InfinityFree anuncia PHP 8.4, MySQL 8.0/MariaDB 11.4, SSL y 5 GB, pero cada cuen
 
 La arquitectura no depende de cron gratuito. InfinityFree anunció que los cron jobs gratuitos fueron deshabilitados. El hosting tampoco debe utilizarse como almacenamiento ilimitado o sistema principal de backups.
 
+## Despliegue en InfinityFree
+
+Estas instrucciones describen un primer despliegue controlado. Las características anunciadas por InfinityFree deben confirmarse en la cuenta concreta antes de declarar producción.
+
+### 1. Crear la cuenta y el sitio
+
+1. Crear o seleccionar la cuenta de InfinityFree.
+2. Crear el dominio o subdominio que utilizará Palma Conecta.
+3. Activar SSL/HTTPS desde el panel del proveedor.
+4. Confirmar que el sitio responde por HTTPS antes de iniciar sesión o registrar usuarios.
+
+No se deben publicar contraseñas, tokens ni archivos de diagnóstico dentro de `htdocs`.
+
+### 2. Comprobar las capacidades de PHP
+
+Antes de subir la aplicación, crear temporalmente un archivo de diagnóstico fuera de las rutas públicas de la aplicación con estas comprobaciones:
+
+```php
+<?php
+echo PHP_VERSION, "\n";
+var_dump(extension_loaded('pdo_mysql'));
+var_dump(extension_loaded('fileinfo'));
+var_dump(extension_loaded('gd'));
+echo ini_get('memory_limit'), "\n";
+echo ini_get('max_execution_time'), "\n";
+echo ini_get('upload_max_filesize'), "\n";
+echo ini_get('post_max_size'), "\n";
+```
+
+Eliminar el diagnóstico inmediatamente después de leerlo. PDO_MYSQL, `fileinfo`, memoria, límites de upload y GD deben quedar registrados como pruebas de la cuenta real. Imagick no se debe asumir.
+
+### 3. Crear la base de datos
+
+1. Crear una base de datos MySQL desde el panel de InfinityFree.
+2. Abrir phpMyAdmin.
+3. Seleccionar la base de datos creada.
+4. Importar `migrations/001_initial.sql`.
+5. Importar `migrations/002_seed_catalogs.sql`.
+6. Confirmar que aparecen las tablas `users`, `sessions`, `publications`, `businesses`, `messages`, `reports` y `admin_actions`.
+
+Si phpMyAdmin rechaza el archivo completo por tamaño o tiempo, dividir la importación únicamente por migraciones; no ejecutar las sentencias en un orden diferente.
+
+### 4. Subir los archivos
+
+Subir el contenido del repositorio al directorio `htdocs` mediante el administrador de archivos o FTP/SFTP disponible en la cuenta. Deben quedar accesibles en la raíz del sitio:
+
+```text
+htdocs/index.html
+htdocs/api/index.php
+htdocs/includes/bootstrap.php
+htdocs/.htaccess
+htdocs/storage/uploads/.htaccess
+```
+
+No subir:
+
+- `.git/`.
+- `config/database.php` local.
+- Backups SQL con datos reales.
+- Contraseñas o tokens.
+- Archivos de diagnóstico.
+- Archivos de prueba innecesarios.
+
+Crear la carpeta `storage/uploads` si no existe y comprobar que PHP puede escribir en ella. No cambiar permisos mediante `chmod` si el proveedor no lo permite; usar la configuración predeterminada y probar la escritura desde la aplicación.
+
+### 5. Configurar la base de datos
+
+Copiar `config/database.php.example` como `config/database.php` únicamente en el hosting y completar los datos proporcionados por InfinityFree:
+
+```php
+<?php
+return [
+    'host' => 'HOST_MYSQL_DE_INFINITYFREE',
+    'name' => 'NOMBRE_DE_BASE_DE_DATOS',
+    'user' => 'USUARIO_MYSQL',
+    'pass' => 'CONTRASEÑA_MYSQL',
+];
+```
+
+El archivo `config/database.php` está excluido por `.gitignore` y no debe volver a subirse al repositorio. Aunque `.htaccess` bloquea el directorio `config`, las credenciales deben mantenerse fuera de Git de todas formas.
+
+### 6. Verificar el rewrite de la API
+
+Abrir:
+
+```text
+https://TU_DOMINIO/api/auth/me
+```
+
+La respuesta esperada es JSON similar a:
+
+```json
+{"ok":true,"user":null,"csrf":null}
+```
+
+Si aparece el contenido PHP, un error 500 o una página HTML, revisar `.htaccess`, la versión de PHP seleccionada y la ubicación de `api/index.php`. No continuar con usuarios reales hasta que la respuesta sea JSON.
+
+### 7. Crear los administradores
+
+InfinityFree puede no ofrecer PHP CLI. En ese caso, no subir contraseñas dentro de un script público. Ejecutar `tools/bootstrap_admin.php` desde un entorno local seguro con acceso controlado a la base de datos, o utilizar una operación protegida de phpMyAdmin que genere previamente un hash con `password_hash()`.
+
+Para un entorno con PHP CLI disponible:
+
+```bash
+php tools/bootstrap_admin.php Sborbolla
+php tools/bootstrap_admin.php Freeman
+```
+
+Activar ambos usuarios por separado. Nunca convertir un usuario en administrador modificando el navegador, `localStorage` o JavaScript.
+
+### 8. Ejecutar las pruebas de staging
+
+Antes de compartir el sitio:
+
+1. Registrar un usuario de prueba.
+2. Iniciar sesión por HTTPS.
+3. Confirmar que la cookie contiene `HttpOnly`, `SameSite=Lax` y `Secure`.
+4. Crear un negocio propio.
+5. Intentar crear una publicación usando un negocio ajeno y confirmar el rechazo.
+6. Subir una imagen JPEG, PNG o WebP válida.
+7. Intentar subir un archivo PHP renombrado como `.jpg` y confirmar el rechazo.
+8. Crear una conversación y confirmar que un tercero no puede marcarla como leída.
+9. Crear un reporte y resolverlo como administrador.
+10. Moderar una publicación como `Sborbolla` y como `Freeman`.
+11. Confirmar que un usuario normal recibe 403 al acceder a `/api/admin/reports`.
+12. Probar listados paginados con datos de prueba.
+13. Eliminar el usuario y contenido de prueba antes de producción.
+
+### 9. Operación y límites
+
+No depender de cron gratuito para limpieza, backups, procesamiento de imágenes o expiración de anuncios. Ejecutar esas tareas manualmente o desde un servicio externo permitido. Mantener copias de la base de datos y de los originales de imágenes fuera de InfinityFree, por ejemplo en una PC personal cifrada o en otro almacenamiento controlado.
+
+Si aparecen errores 500, límites de memoria, fallos de conexión, problemas de escritura o lentitud con datos reales, detener el despliegue y registrar el resultado como `PENDIENTE DE PRUEBA`; no afirmar compatibilidad de producción sin resolverlo.
+
 ## Validación realizada
 
 Antes de publicar la implementación se validó:
