@@ -2,143 +2,225 @@
 
 **Todo Palma, en un solo lugar.** / *All of Palma, in one place.*
 
-Plataforma comunitaria de anuncios, negocios, servicios y oportunidades para Palma Soriano, Santiago de Cuba.
+Palma Conecta es una plataforma comunitaria de anuncios, negocios, servicios y oportunidades para Palma Soriano y localidades cercanas. Su objetivo es conectar directamente a personas, emprendedores y negocios, sin carrito de compra, pagos en línea ni comisiones.
 
-## Objetivo del proyecto
+## Estado del proyecto
 
-Crear un espacio sencillo, moderno y accesible donde los habitantes, particulares, emprendedores, comerciantes y negocios de Palma Soriano puedan:
+La interfaz visual existente se conserva en HTML, CSS y JavaScript vanilla. El proyecto cuenta ahora con una primera implementación de API PHP 8 + MySQL/MariaDB preparada para despliegue compartido.
 
-- Publicar anuncios de compra y venta con contacto directo.
-- Mostrar negocios con perfiles propios permanentes.
-- Promocionar productos y servicios.
-- Publicar inmuebles.
-- Buscar empleo y publicar ofertas laborales.
-- Publicar anuncios de "Busco" (cosas que necesitan encontrar o comprar).
-- Encontrar negocios y personas de Palma Soriano.
+La implementación está publicada en la rama `main`, pero el despliegue en InfinityFree todavía requiere configurar la base de datos y ejecutar las pruebas de la cuenta real.
 
-La plataforma **no** es una tienda con carrito de compra. Su objetivo es conectar directamente a las personas, sin intermediarios, sin pagos en línea y sin comisiones.
+## Tecnologías
 
-## Tecnologías utilizadas
-
-- **HTML5**
-- **CSS3** (responsive, sin librerías externas)
-- **JavaScript** (vanilla, sin dependencias)
-- **MySQL** (preparado para conexión futura)
-
-Sin frameworks innecesarios, sin PHP como requisito de ejecución, sin dependencias pesadas y sin APIs externas.
-
-## Estructura de carpetas
-
-```
-PalmaConecta/
-├── index.html                 # Punto de entrada principal
-├── README.md
-├── assets/
-│   ├── css/
-│   │   └── style.css          # Estilos globales y responsive
-│   ├── js/
-│   │   └── app.js             # Menú, idioma ES/EN, comportamientos básicos
-│   └── images/
-│       ├── palma/             # Fotos reales de Palma Soriano (futuro)
-│       ├── logo/              # Logo de la plataforma
-│       └── categories/        # Recursos de categorías
-├── config/
-│   └── administrators.php     # Configuración inicial de administradores (sin credenciales)
-├── pages/
-│   ├── categories.html
-│   ├── businesses.html
-│   ├── services.html
-│   ├── properties.html
-│   ├── jobs.html
-│   └── wanted.html
-├── modules/
-│   ├── search/                # Preparado para búsqueda futura
-│   ├── listings/              # Preparado para anuncios
-│   ├── businesses/            # Preparado para negocios
-│   ├── categories/            # Preparado para categorías
-│   └── contact/               # Preparado para contacto directo
-├── account/
-│   ├── login/
-│   ├── register/
-│   └── profile/
-├── admin/
-│   └── dashboard/
-├── database/                  # Preparado para esquemas/migraciones MySQL
-└── docs/                      # Documentación del proyecto
-```
-
-## Estado actual del desarrollo
-
-**BLOQUE 01 — Base inicial (rehecha a HTML estático)**
-
-Se ha convertido la interfaz a HTML estático para que funcione sin PHP.
+- HTML5.
+- CSS3 responsive sin librerías externas.
+- JavaScript vanilla.
+- PHP 8.
+- PDO con MySQL/MariaDB y consultas preparadas.
+- MySQL/MariaDB con InnoDB, claves foráneas, índices y `utf8mb4`.
+- Apache `.htaccess` para protección y enrutamiento.
 
 ## Funcionalidades implementadas
 
-- Estructura modular de carpetas del proyecto.
-- Página principal y páginas internas en HTML estático.
-- Diseño responsive para móviles, tablets y escritorio.
-- Sistema bilingüe **Español / Inglés**:
-  - Idioma predeterminado: español.
-  - Selector `ES | EN` en el encabezado.
-  - Cambio inmediato de textos de interfaz sin recarga completa.
-  - Persistencia de preferencia en `localStorage`.
-  - Traducciones centralizadas en `assets/js/app.js`.
-- Paleta de colores y estilo visual de Palma Conecta.
-- Archivo `config/administrators.php` con configuración inicial de administradores fundadores (Sborbolla y Freeman) **sin contraseñas ni autenticación**.
-- Placeholders visuales para futuras fotografías reales de Palma Soriano.
+- Registro de usuarios mediante API.
+- Inicio y cierre de sesión con cookies seguras.
+- Cambio de contraseña con `password_hash()` y `password_verify()`.
+- Protección CSRF para mutaciones.
+- Rate limiting básico para login, registro, mensajes, reportes y uploads.
+- Publicaciones con ownership server-side y paginación.
+- Negocios asociados a su propietario.
+- Mensajería y conversaciones con autorización de participantes.
+- Reportes de contenido.
+- Moderación administrativa de publicaciones y reportes.
+- Auditoría de acciones administrativas.
+- Upload de JPEG, PNG y WebP con validación MIME real, tamaño y dimensiones.
+- Bloqueo de ejecución de scripts en `storage/uploads`.
+- Fallback local sin crear usuarios ni guardar contraseñas en `localStorage`.
+- Interfaz bilingüe español/inglés.
 
-## Funcionalidades pendientes (no implementadas en este bloque)
+## Estructura principal
 
-- Base de datos MySQL funcional y conexión.
-- Registro de usuarios funcional.
-- Inicio de sesión / autenticación / sesiones seguras.
-- Sistema de publicaciones funcional (crear, editar, pausar, reactivar, marcar vendido, eliminar).
-- Panel administrativo funcional.
-- Búsqueda conectada a datos reales.
-- Perfiles de negocios funcionales.
-- Sistema de contacto directo operativo (llamada/WhatsApp desde datos reales).
-- Carga de imágenes reales.
-- Publicidad/patrocinios funcionales.
-- Mensajería interna.
-- Hosting/despliegue en producción.
-- APK / aplicación móvil.
+```text
+PalmaConecta/
+├── index.html
+├── pages/                         # Páginas públicas
+├── account/                       # Login, registro y perfil
+├── admin/                         # Panel administrativo
+├── assets/
+│   ├── css/style.css              # Diseño visual existente
+│   └── js/
+│       ├── api.js                 # Cliente fetch JSON
+│       ├── store.js               # Estado y llamadas a la API
+│       └── pc.js                  # Comportamiento de la aplicación
+├── api/
+│   └── index.php                  # Router de la API PHP
+├── includes/
+│   └── bootstrap.php              # PDO, sesiones, CSRF, respuestas y límites
+├── config/
+│   ├── administrators.php         # Fundadores, sin contraseñas
+│   └── database.php.example       # Plantilla de conexión
+├── migrations/
+│   ├── 001_initial.sql            # Esquema MySQL completo
+│   └── 002_seed_catalogs.sql      # Ubicaciones y catálogos iniciales
+├── storage/uploads/               # Imágenes; no contiene archivos subidos en Git
+├── tools/
+│   └── bootstrap_admin.php         # Activación CLI segura de administradores
+├── docs/
+│   └── DEPLOY_PHP_MYSQL.md        # Instalación, pruebas y despliegue
+└── .htaccess                      # Protección y rewrite de la API
+```
 
-## Cómo abrir el proyecto localmente
+## Instalación local
 
-1. Desde la carpeta que contiene `PalmaConecta/`, inicia un servidor estático:
+### 1. Crear la base de datos
 
-   ```bash
-   python3 -m http.server 8000
-   ```
+Crear una base MySQL/MariaDB vacía y ejecutar, en este orden:
 
-2. Abre en el navegador:
+```bash
+mysql -u USUARIO -p BASE_DE_DATOS < migrations/001_initial.sql
+mysql -u USUARIO -p BASE_DE_DATOS < migrations/002_seed_catalogs.sql
+```
 
-   ```
-   http://localhost:8000/PalmaConecta/
-   ```
+### 2. Configurar la conexión
 
-> Nota: la versión actual es estática (HTML/CSS/JS). Para funcionalidad real de backend/base de datos, habrá que añadir un servidor (Node/Python/PHP) o una API.
+Copiar la plantilla y completar las credenciales únicamente en el entorno local:
 
-## Qué se necesitará posteriormente para conectarlo a MySQL
+```bash
+cp config/database.php.example config/database.php
+```
 
-- Crear una base de datos MySQL y un usuario con permisos.
-- Definir el esquema (tablas para usuarios, anuncios, negocios, categorías, ubicaciones, etc.).
-- Crear un archivo de configuración de conexión (por ejemplo `config/database.php`) con credenciales fuera del control de versiones.
-- Implementar una capa de acceso a datos (PDO recomendado) con consultas preparadas.
-- Conectar búsqueda, listados, perfiles y autenticación a la base de datos.
-- Añadir validación, sanitización y manejo seguro de sesiones/contraseñas (password_hash/password_verify).
+`config/database.php` está excluido de Git. Nunca debe contener credenciales dentro de commits o pull requests.
 
-## Sistema bilingüe español/inglés
+También se pueden usar estas variables de entorno:
 
-- Idioma por defecto: **español**.
-- Idiomas disponibles: **Español (ES)** e **Inglés (EN)**.
-- Selector visible en el encabezado (`ES | EN`).
-- La preferencia se guarda en `localStorage` bajo la clave `palma_lang`.
-- Las traducciones de la interfaz están centralizadas en `assets/js/app.js` en el objeto `translations`.
-- No se traducen contenidos generados por usuarios (títulos, descripciones, nombres de negocios/personas, municipios/localidades).
+```text
+PC_DB_HOST
+PC_DB_NAME
+PC_DB_USER
+PC_DB_PASS
+PC_DB_DSN
+```
+
+### 3. Iniciar PHP
+
+Desde la raíz del proyecto:
+
+```bash
+php -S 127.0.0.1:8000 -t .
+```
+
+Abrir:
+
+```text
+http://127.0.0.1:8000/
+```
+
+La API utiliza rutas como:
+
+```text
+GET  /api/auth/me
+POST /api/auth/register
+POST /api/auth/login
+GET  /api/publications
+GET  /api/businesses
+```
+
+## Activación de administradores
+
+Los administradores fundadores previstos son `Sborbolla` y `Freeman`. Ambos tienen el mismo rol `admin` y los mismos permisos server-side.
+
+No hay contraseñas en el repositorio ni registro público de administradores. Cuando la base esté configurada, activar cada cuenta desde un entorno CLI seguro:
+
+```bash
+php tools/bootstrap_admin.php Sborbolla
+php tools/bootstrap_admin.php Freeman
+```
+
+El script solicita la contraseña por entrada estándar y exige al menos 12 caracteres. No debe subirse con contraseñas incluidas. Si el hosting no ofrece PHP CLI, la operación debe realizarse desde un entorno local seguro o mediante una herramienta protegida de administración de MySQL.
+
+## Seguridad
+
+La aplicación aplica, entre otros, los siguientes controles:
+
+- Contraseñas con `password_hash()`.
+- Cookies `HttpOnly`, `SameSite=Lax` y `Secure` cuando se usa HTTPS.
+- Sesiones almacenadas en MySQL con expiración y revocación.
+- CSRF en logout, cambio de contraseña, publicaciones, negocios, mensajes, reportes, uploads y administración.
+- Consultas PDO preparadas.
+- Autorización server-side para ownership y administración.
+- Rate limiting básico.
+- Cabeceras de seguridad.
+- Validación MIME mediante `finfo` y contenido mediante `getimagesize`.
+- Nombres aleatorios para archivos subidos.
+- Bloqueo de extensiones ejecutables en la carpeta de uploads.
+- Sin contraseñas de usuarios en `localStorage`.
+
+## Base de datos
+
+El esquema incluye:
+
+- `users` y `sessions`.
+- `locations`, `categories` y `subcategories`.
+- `businesses` y sus relaciones de catálogo.
+- `publications` y sus relaciones de catálogo.
+- `publication_images`.
+- `conversations`, `conversation_participants`, `messages` y `message_reads`.
+- `reports`.
+- `admin_actions`.
+
+Las publicaciones incluyen índices para estado, ubicación, propietario, negocio y actualización. También existe un índice `FULLTEXT` para títulos y descripciones.
+
+## Imágenes
+
+Límites iniciales:
+
+- 2 MB por archivo.
+- JPEG, PNG y WebP.
+- Dimensiones máximas de 5.000 × 5.000 píxeles.
+- Nombres generados por el servidor.
+- Carpeta de uploads sin ejecución de PHP, CGI o scripts.
+
+La re-encodeación, WebP automático y miniaturas deben activarse después de confirmar la disponibilidad de GD en la cuenta real de hosting. Imagick no se asume.
+
+## InfinityFree
+
+InfinityFree anuncia PHP 8.4, MySQL 8.0/MariaDB 11.4, SSL y 5 GB, pero cada cuenta debe probarse antes de producción. En particular, hay que verificar:
+
+- `PDO_MYSQL`.
+- GD o Imagick.
+- Memoria y tiempo de ejecución.
+- Límites de upload.
+- HTTPS y cookies seguras.
+- Permisos de escritura.
+- Conexiones y rendimiento con datos de prueba.
+
+La arquitectura no depende de cron gratuito. InfinityFree anunció que los cron jobs gratuitos fueron deshabilitados. El hosting tampoco debe utilizarse como almacenamiento ilimitado o sistema principal de backups.
+
+## Validación realizada
+
+Antes de publicar la implementación se validó:
+
+```bash
+php -l api/index.php
+php -l includes/bootstrap.php
+php -l tools/bootstrap_admin.php
+node --check assets/js/api.js
+node --check assets/js/store.js
+node --check assets/js/pc.js
+git diff --check
+```
+
+La conexión a MySQL, la ejecución de migraciones y las capacidades concretas de InfinityFree deben probarse en una cuenta real antes de declarar producción.
+
+## Documentación relacionada
+
+- [`docs/DEPLOY_PHP_MYSQL.md`](docs/DEPLOY_PHP_MYSQL.md)
+- [`migrations/001_initial.sql`](migrations/001_initial.sql)
+- [`migrations/002_seed_catalogs.sql`](migrations/002_seed_catalogs.sql)
+- [`config/administrators.php`](config/administrators.php)
 
 ## Créditos
 
-Plataforma creada por **QBA Diseño y FREEMAN y Diseño**.  
-Administradores fundadores previstos: **Sborbolla** y **Freeman** (configuración inicial sin credenciales, pendiente de implementación segura).
+Plataforma creada por **QBA Diseño y FREEMAN y Diseño**.
+
+Administradores fundadores previstos: **Sborbolla** y **Freeman**.
