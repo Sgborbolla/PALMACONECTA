@@ -1,0 +1,7 @@
+<?php
+return [
+    'host' => 'sqlXXX.infinityfree.com',
+    'name' => 'if0_XXXXXXXX_palmaconecta',
+    'user' => 'if0_XXXXXXXX',
+    'pass' => 'REEMPLAZAR_SIN_PUBLICAR',
+];

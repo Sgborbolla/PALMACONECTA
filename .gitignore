@@ -4,3 +4,7 @@ data/*.db
 data/*.db-shm
 data/*.db-wal
 uploads/
+
+/config/database.php
+/storage/uploads/*
+!/storage/uploads/.gitkeep
