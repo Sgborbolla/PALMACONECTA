@@ -316,7 +316,7 @@ class Handler(BaseHTTPRequestHandler):
                 biz = db.execute("SELECT id FROM businesses WHERE owner_user_id=? ORDER BY updated_at DESC LIMIT 1", (user['id'],)).fetchone()
                 biz_id = clean_text(body.get('businessId','') or (biz['id'] if biz else ''),80)
                 db.execute("""INSERT INTO publications(id,business_id,owner_user_id,title_es,title_en,description_es,description_en,price_amount,price_currency,price_label_es,price_label_en,location_id,status,type,contact_phone,contact_whatsapp,created_at,updated_at)
-                              VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                              VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                            (pub_id,biz_id,user['id'],title_es,clean_text(((body.get('title') or {}).get('en')) or title_es,120),desc_es,clean_text(((body.get('description') or {}).get('en')) or desc_es,2000),
                             amount,currency,clean_text(pl.get('es',''),40),clean_text(pl.get('en',''),40),loc,status,typ,clean_text(contact.get('phone',''),40),clean_text(contact.get('whatsapp',''),40),now,now))
             for c in cats[:3]: db.execute("INSERT OR IGNORE INTO publication_categories(publication_id,category_id) VALUES(?,?)", (pub_id, clean_text(c,60)))
