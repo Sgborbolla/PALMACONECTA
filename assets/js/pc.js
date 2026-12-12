@@ -819,6 +819,25 @@ function initContactSeller() {
     });
   }
 
+  // Feedback táctil y visual compartido para controles dinámicos y estáticos.
+  function initPressFeedback() {
+    if (document.documentElement.dataset.pcPressFeedback === '1') return;
+    document.documentElement.dataset.pcPressFeedback = '1';
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var target = e.target && e.target.closest ? e.target.closest('a, button, .category-card, .pc-card-link, .pc-chip, .pc-msg-item, .municipality-card, .panel-heading a') : null;
+      if (!target || target.hasAttribute('disabled') || target.getAttribute('aria-disabled') === 'true') return;
+      if (target.matches('input, select, textarea, label')) return;
+      var rect = target.getBoundingClientRect();
+      var ripple = document.createElement('span');
+      ripple.className = 'pc-ripple';
+      ripple.style.left = (e.clientX - rect.left) + 'px';
+      ripple.style.top = (e.clientY - rect.top) + 'px';
+      target.appendChild(ripple);
+      window.setTimeout(function () { ripple.remove(); }, 520);
+    }, { passive: true });
+  }
+
   function initPublish() {
     var host = qs('#publish-panel');
     if (!host) return;
@@ -829,6 +848,7 @@ function initContactSeller() {
   }
 
   async function init() {
+    initPressFeedback();
     if (STORE.init) try { await STORE.init(); } catch(e) {}
     initAuthUI();
     initPrivatePageGuard();
