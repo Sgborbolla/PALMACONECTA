@@ -42,6 +42,8 @@
       'hero.title.hl': 'en un solo lugar.',
       'hero.subtitle': 'Encuentra productos, negocios, servicios y oportunidades cerca de ti. La plataforma local que conecta a nuestra comunidad.',
       'hero_description': 'Compra, vende, ofrece servicios y encuentra lo que necesitas en Palma Soriano.',
+      'hero.searchCta': 'Buscar en Palma',
+      'hero.publishCta': 'Publicar ahora',
       'hero.photoPlaceholder': 'Espacio reservado para fotografía real de Palma Soriano',
       'hero.statCategories': 'Categorías',
       'hero.statBilingual': 'Bilingüe',

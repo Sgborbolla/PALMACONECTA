@@ -134,12 +134,12 @@
     if (latest) {
       var pubs = STORE.listPublications({ status: 'active' }).slice(0, 6);
       renderGrid(latest, pubs, function (p) { return publicationCard(p, { back: window.location.pathname + '#publicaciones' }); },
-        emptyState(t('Todavía no hay anuncios publicados', 'No listings published yet'), t('Sé el primero en publicar. Cuando haya anuncios reales, aparecerán aquí.', 'Be the first to post! Real listings will appear here.'), '../account/register/index.html', t('Publicar ahora', 'Post now')));
+        emptyState(t('Todavía no hay anuncios publicados', 'No listings published yet'), t('Sé el primero en publicar. Cuando haya anuncios reales, aparecerán aquí.', 'Be the first to post! Real listings will appear here.'), '../pages/publish.html', t('Publicar ahora', 'Post now')));
     }
     if (featuredBiz) {
       var biz = STORE.listBusinesses({}).slice(0, 3);
       renderGrid(featuredBiz, biz, businessCard,
-        emptyState(t('Aún no hay negocios publicados', 'No businesses published yet'), t('Cuando los negocios reales creen su perfil, aparecerán aquí.', 'When real businesses create their profile, they will appear here.'), '../account/register/index.html', t('Publicar mi negocio', 'Post my business')));
+        emptyState(t('Aún no hay negocios publicados', 'No businesses published yet'), t('Cuando los negocios reales creen su perfil, aparecerán aquí.', 'When real businesses create their profile, they will appear here.'), '../pages/publish.html', t('Publicar mi negocio', 'Post my business')));
     }
   }
 
@@ -199,7 +199,7 @@
       html += pubs.length ? '<div class="pc-grid">' + pubs.map(function (p) { return publicationCard(p, { back: back }); }).join('') + '</div>' : emptyState(t('No hay publicaciones en este filtro', 'No listings for this filter'), t('Prueba otra subcategoría, ubicación o búsqueda.', 'Try another subcategory, location, or search.'), '', '');
       html += '</div>';
       html += '<div class="pc-results-block"><div class="pc-results-head"><h2>' + esc(t('Negocios', 'Businesses')) + '</h2><span class="pc-count">' + biz.length + '</span></div>';
-      html += biz.length ? '<div class="pc-grid">' + biz.map(businessCard).join('') + '</div>' : emptyState(t('No hay negocios en este filtro', 'No businesses for this filter'), t('Cuando se registren negocios en esta categoría, aparecerán aquí.', 'When businesses register in this category, they will appear here.'), '../account/register/index.html', t('Registrar negocio', 'Register business'));
+      html += biz.length ? '<div class="pc-grid">' + biz.map(businessCard).join('') + '</div>' : emptyState(t('No hay negocios en este filtro', 'No businesses for this filter'), t('Cuando se registren negocios en esta categoría, aparecerán aquí.', 'When businesses register in this category, they will appear here.'), '../pages/publish.html', t('Registrar negocio', 'Register business'));
       html += '</div>';
       listWrap.innerHTML = html;
     }
@@ -673,7 +673,7 @@
     var pubs = STORE.listPublications({ status: 'active', type: type || undefined, categoryId: catId || undefined, subcategoryId: sub || undefined, locationId: loc || undefined, q: q || undefined });
     var back = window.location.pathname + window.location.search;
     renderGrid(host, pubs, function (p) { return publicationCard(p, { back: back }); },
-      emptyState(t('No hay publicaciones todavía', 'No listings yet'), t('Cuando haya publicaciones reales, aparecerán aquí.', 'When real listings are posted, they will appear here.'), '../account/register/index.html', t('Publicar', 'Post')));
+      emptyState(t('No hay publicaciones todavía', 'No listings yet'), t('Cuando haya publicaciones reales, aparecerán aquí.', 'When real listings are posted, they will appear here.'), '../pages/publish.html', t('Publicar', 'Post')));
   }
 
   function initBusinessesPage() {
@@ -681,7 +681,7 @@
     if (!host) return;
     var catId = getParam('cat'); var sub = getParam('sub'); var q = getParam('q'); var loc = getParam('loc');
     var biz = STORE.listBusinesses({ categoryId: catId || undefined, subcategoryId: sub || undefined, q: q || undefined, locationId: loc || undefined });
-    renderGrid(host, biz, businessCard, emptyState(t('Aún no hay negocios publicados', 'No businesses published yet'), t('Cuando los negocios reales creen su perfil, aparecerán aquí.', 'When real businesses create their profile, they will appear here.'), '../account/register/index.html', t('Publicar mi negocio', 'Post my business')));
+    renderGrid(host, biz, businessCard, emptyState(t('Aún no hay negocios publicados', 'No businesses published yet'), t('Cuando los negocios reales creen su perfil, aparecerán aquí.', 'When real businesses create their profile, they will appear here.'), '../pages/publish.html', t('Publicar mi negocio', 'Post my business')));
   }
 
   function initAdminReports(){

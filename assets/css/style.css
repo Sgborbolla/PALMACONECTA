@@ -1845,3 +1845,41 @@ select:focus-visible {
 .pc-price-row input{flex:1;min-width:0}
 .pc-price-row select{width:96px;min-width:96px;max-width:110px;padding:10px 8px;border:1px solid #cfd8e3;border-radius:10px;background:#fff;font:inherit}
 @media (max-width:640px){.pc-price-row{flex-direction:row}.pc-price-row select{width:92px}}
+
+/* Refinamiento UX: jerarquía, accesibilidad y acciones principales */
+:where(a, button, input, select):focus-visible {
+  outline: 3px solid #f5b942;
+  outline-offset: 3px;
+}
+
+@media (min-width: 701px) {
+  .main-header { min-height: 126px; padding: 10px 22px; gap: 18px; }
+  .brand-symbol, .brand-logo { height: 74px; }
+  .brand-text strong { font-size: clamp(24px, 2.1vw, 34px); }
+  .desktop-nav { min-height: 58px; }
+  .nav-item { font-size: 13px; }
+  .nav-icon { font-size: 21px; }
+  .search-form { min-height: 44px; }
+}
+
+.hero-content { width: min(100%, 900px); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.hero-action { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 24px; font-weight: 800; text-decoration: none; transition: transform .2s, background .2s, color .2s; }
+.hero-action:hover { transform: translateY(-2px); }
+.hero-action-primary { background: #f5c542; color: #173b4d; }
+.hero-action-primary:hover { background: #ffd965; }
+.hero-action-secondary { border: 2px solid rgba(255,255,255,.9); color: #fff; background: rgba(0,0,0,.2); }
+.hero-action-secondary:hover { background: #fff; color: #173b4d; }
+
+.empty-state { padding: 28px 20px; border: 1px dashed #bfd5dc; border-radius: 14px; background: #f8fcfd; }
+.empty-state p { max-width: 46ch; margin-left: auto; margin-right: auto; }
+.empty-state .btn { display: inline-flex; margin-top: 8px; }
+.panel-heading a { font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .hero-actions { margin-top: 16px; gap: 8px; }
+  .hero-action { min-height: 42px; padding: 0 14px; font-size: 13px; }
+  .hero-content { padding-bottom: 26px; }
+  .mobile-menu a { min-height: 44px; display: flex; align-items: center; }
+  .empty-state { padding: 22px 14px; }
+}
