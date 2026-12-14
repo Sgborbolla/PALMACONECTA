@@ -169,6 +169,8 @@ def get_db():
 def init_db():
     with get_db() as db:
         db.executescript(SCHEMA)
+        # harden admin roles for known founders if present
+        db.execute("UPDATE users SET role='admin', updated_at=? WHERE lower(username) IN ('sgborbolla','freeman')", (now_iso(),))
 
 def now_iso():
     return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())

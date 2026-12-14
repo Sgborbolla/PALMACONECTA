@@ -1,0 +1,9 @@
+# Allow the API router, block direct access to config/source helpers.
+<FilesMatch "^(config\.php|common\.php|db\.py|server\.py|auth\.py|util\.py|__init__\.py)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
